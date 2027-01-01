@@ -9,18 +9,23 @@ const SPREADSHEET_ID = '1wEMiVrXYL4yhqbH85L7oqI_psyr4N9QDjAn8llYNp6o';
 const ID = 'ID';
 const arr = (v: string | string[] | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
+/** "10 x ELF-600 at 540; …", so the list stays readable in one cell. */
+const itemText = (s?: string) => { try { return (JSON.parse(s || '[]') as { sku: string; quantity: number; unitCost: number }[]).map((i) => `${i.quantity} x ${i.sku} at ${i.unitCost}`).join('; '); } catch { return ''; } };
+
 export default createEndpoint({
-  description: 'Archives customers, products, orders, line items, payments and expenses into fixed Google Sheets tabs, updating rows already there',
+  description: 'Archives customers, products, orders, line items, payments, expenses, suppliers and purchases into fixed Google Sheets tabs, updating rows already there',
   inputSchema: z.object({}),
   outputSchema: z.object({ url: z.string(), added: z.number(), updated: z.number(), kept: z.number() }),
   execute: async () => {
-    const [p, c, o, i, pay, exp] = await Promise.all([
+    const [p, c, o, i, pay, exp, sup, buy] = await Promise.all([
       zite.products.findAll({ limit: 2000 }),
       zite.customers.findAll({ limit: 2000 }),
       zite.orders.findAll({ limit: 2000 }),
       zite.orderItems.findAll({ limit: 2000 }),
       zite.payments.findAll({ limit: 2000 }),
       zite.expenses.findAll({ limit: 2000 }),
+      zite.suppliers.findAll({ limit: 2000 }),
+      zite.supplierPurchases.findAll({ limit: 2000 }),
     ]);
     const cust = new Map(c.records.map((x) => [x.id, x.companyName ?? '']));
     const prod = new Map(p.records.map((x) => [x.id, x.sku ?? '']));
@@ -39,6 +44,9 @@ export default createEndpoint({
         'Payment Date': x.paymentDate ?? '', 'Payment Method': x.paymentMethod ?? '', 'Payment Status': x.paymentStatus ?? '' })),
       Expenses: exp.records.map((x) => ({ [ID]: x.id, Description: x.description ?? '', Amount: x.amount ?? 0, 'Expense Date': x.expenseDate ?? '',
         Category: x.category ?? '', Notes: x.notes ?? '' })),
+      Suppliers: sup.records.map((x) => ({ [ID]: x.id, 'Supplier Name': x.supplierName ?? '', Phone: x.phone ?? '', Notes: x.notes ?? '' })),
+      'Supplier Purchases': buy.records.map((x) => ({ [ID]: x.id, 'Purchase Number': x.purchaseNumber ?? '', 'Purchase Date': x.purchaseDate ?? '', Supplier: x.supplierName ?? '', Items: itemText(x.itemsJson),
+        'Goods Total': x.goodsTotal ?? 0, 'Courier Fee': x.courierFee ?? 0, 'Bill Amount': x.billAmount ?? 0, 'Amount Paid': x.amountPaid ?? 0, Notes: x.notes ?? '' })),
     };
 
     const { accessToken } = await integrations.get('googlesheets');

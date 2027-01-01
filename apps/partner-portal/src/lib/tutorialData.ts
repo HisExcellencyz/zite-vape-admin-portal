@@ -2,7 +2,7 @@
 // The pictures use sample data. Files are in the "tutorial" folder of the GitHub code repository.
 import type { Step } from '@project/components/app-shell/TutorialPlayer';
 
-export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@69ec31209abecc2760e3401fe6c7b8489dd5aeda/tutorial/partner/';
+export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@d12b41a7e94385441ba1b83ccc493d01c8e31071/tutorial/partner/';
 export const STEPS: Step[] = [
  {
   "id": "welcome",

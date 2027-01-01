@@ -37,6 +37,12 @@ export default createEndpoint({
         FROM "Expenses" WHERE COALESCE("expenseDate", created_at)::date BETWEEN $1::date AND $2::date GROUP BY 1, 2`,
       params: [from, to],
     });
+    // Courier fees on purchases are a cost too. The stock itself is counted when it is sold.
+    const fees = zite.sql({
+      query: `SELECT to_char("purchaseDate", 'YYYY-MM') AS month, 'Courier' AS category, COALESCE(SUM("courierFee"), 0) AS amount
+        FROM "SupplierPurchases" WHERE "courierFee" > 0 AND "purchaseDate"::date BETWEEN $1::date AND $2::date GROUP BY 1`,
+      params: [from, to],
+    });
     const top = zite.sql({
       query: `
         SELECT p."productName" AS name, COALESCE(SUM(oi."quantity"), 0) AS qty,
@@ -52,7 +58,7 @@ export default createEndpoint({
         GROUP BY p.id ORDER BY revenue DESC LIMIT 5`,
       params: [from, to],
     });
-    const [s, p, e, t] = await Promise.all([sales, pays, exps, top]);
+    const [s, p, e, c, t] = await Promise.all([sales, pays, exps, fees, top]);
 
     const months = new Map<string, { month: string; revenue: number; cogs: number; expenses: number; collected: number; orders: number }>();
     const m = (k: string) => {
@@ -62,7 +68,7 @@ export default createEndpoint({
     s.rows.forEach((r) => Object.assign(m(String(r.month)), { revenue: n(r.revenue), cogs: n(r.cogs), orders: n(r.orders) }));
     p.rows.forEach((r) => { m(String(r.month)).collected += n(r.collected); });
     const byCat = new Map<string, number>();
-    e.rows.forEach((r) => {
+    [...e.rows, ...c.rows].forEach((r) => {
       m(String(r.month)).expenses += n(r.amount);
       byCat.set(String(r.category), (byCat.get(String(r.category)) ?? 0) + n(r.amount));
     });

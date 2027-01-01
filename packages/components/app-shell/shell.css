@@ -6,8 +6,8 @@
 :root, [data-page='dashboard'], [data-page='catalog'] { --sec-l: 354 50% 40%; --sec-d: 2 62% 75%; --soft-l: 2 60% 94%; --soft-d: 354 24% 20%; }
 [data-page='orders'], [data-page='quick order'], [data-page='tutorial'] { --sec-l: 208 52% 34%; --sec-d: 204 56% 73%; --soft-l: 204 55% 92%; --soft-d: 208 27% 21%; }
 [data-page='products'], [data-page='my orders'] { --sec-l: 30 58% 32%; --sec-d: 37 60% 67%; --soft-l: 38 60% 90%; --soft-d: 32 26% 19%; }
-[data-page='money'] { --sec-l: 160 42% 25%; --sec-d: 154 34% 61%; --soft-l: 152 33% 89%; --soft-d: 158 23% 17%; }
-[data-page='customers'] { --sec-l: 282 30% 38%; --sec-d: 282 44% 80%; --soft-l: 282 40% 94%; --soft-d: 282 20% 22%; }
+[data-page='finances'] { --sec-l: 160 42% 25%; --sec-d: 154 34% 61%; --soft-l: 152 33% 89%; --soft-d: 158 23% 17%; }
+[data-page='people'] { --sec-l: 282 30% 38%; --sec-d: 282 44% 80%; --soft-l: 282 40% 94%; --soft-d: 282 20% 22%; }
 
 html:root {
   --background: 20 24% 98%; --foreground: 350 18% 12%; --card: 0 0% 100%; --card-foreground: 350 18% 12%; --popover: 0 0% 100%; --popover-foreground: 350 18% 12%;
@@ -37,9 +37,9 @@ body { background-image: radial-gradient(1000px 560px at 105% -12%, hsl(var(--pr
   background-image: radial-gradient(circle at 100% 0%, hsl(356 58% 44% / 0.42), transparent 46%), radial-gradient(circle at 0% 100%, hsl(206 58% 44% / 0.36), transparent 42%), linear-gradient(170deg, hsl(350 14% 19%), hsl(230 12% 9%) 75%);
 }
 .panel-logo { height: clamp(2.75rem, calc(12vh - 1.6rem), 4.9rem); }
-.panel-nav a { padding-block: clamp(0.3rem, calc(3.2vh - 0.75rem), 0.8rem); }
-.panel-nav > * > * + * { margin-top: clamp(0.125rem, calc(1.6vh - 0.45rem), 0.5rem); }
-.panel-nav > * + * { margin-top: clamp(0.4rem, calc(6vh - 1.5rem), 1.75rem); }
+.panel-nav a { padding-block: clamp(0.25rem, calc(2.2vh - 0.7rem), 0.8rem); }
+.panel-nav > * > * + * { margin-top: clamp(0.1rem, calc(1.2vh - 0.4rem), 0.5rem); }
+.panel-nav > * + * { margin-top: clamp(0.3rem, calc(4vh - 1.2rem), 1.75rem); }
 .menu-link svg { color: hsl(var(--sec-d)); }
 .menu-link:hover { background-color: hsl(var(--sec-d) / 0.16); }
 .menu-link[aria-current='page'], .menu-link[aria-current='page']:hover { background-color: hsl(var(--sec-d)); color: #000; box-shadow: 0 10px 24px -12px hsl(var(--sec-d) / 0.9); }

@@ -33,7 +33,7 @@ export function useArchive() {
         <AlertDialogHeader>
           <AlertDialogTitle>Archive to Google Sheets now?</AlertDialogTitle>
           <AlertDialogDescription>
-            Products, customers, orders, order items, payments and expenses are merged into the same tabs in your "Vapes Bulk Ordering" spreadsheet: existing rows are updated and new ones added. Nothing in the app is changed or deleted.
+            Products, customers, orders, order items, payments, expenses, suppliers and purchases are merged into the same tabs in your "Vapes Bulk Ordering" spreadsheet: existing rows are updated and new ones added. Nothing in the app is changed or deleted.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

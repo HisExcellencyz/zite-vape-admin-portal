@@ -11,9 +11,13 @@ import { Skeleton } from '../ui/skeleton';
 import './shell.css';
 
 type Icon = ComponentType<{ className?: string }>;
-export type ShellTab = { to: string; label: string };
-/** main = in the phone's bottom bar; the other pages are under More. The Tutorial page stays last. */
-export type ShellPage = { label: string; icon: Icon; section: string; main?: boolean; tabs: ShellTab[]; count?: number };
+export type ShellTab = { to: string; label: string; icon?: Icon };
+/** split = a section of the side panel: each of its tabs has its own line there. main = in the phone's bottom bar; the other pages are under More. The Tutorial page stays last. */
+export type ShellPage = { label: string; icon: Icon; section: string; main?: boolean; split?: boolean; tabs: ShellTab[]; count?: number };
+/** One line of the side panel: a page, or one tab of a split page. `page` gives it its colour. */
+const menuItems = (p: ShellPage) => (p.split
+  ? p.tabs.map((t) => ({ label: t.label, icon: t.icon ?? p.icon, page: p.label, tabs: [t], count: undefined as number | undefined }))
+  : [{ label: p.label, icon: p.icon, page: p.label, tabs: p.tabs, count: p.count }]);
 /** A button of the side panel that is not a page, such as Archive. On phones it is under More. */
 export type ShellAction = { label: string; icon: Icon; title?: string; busy?: boolean; onClick: () => void };
 type LinkType = ComponentType<Record<string, unknown> & { to: string; children?: ReactNode }>;
@@ -135,12 +139,12 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
   const [slot, setSlot] = useState<Slot>(null);
   const row = useRef<HTMLElement>(null);
 
-  const isOn = (p: ShellPage) => p.tabs.some((t) => isTab(path, t.to));
+  const isOn = (p: Pick<ShellPage, 'tabs'>) => p.tabs.some((t) => isTab(path, t.to));
   const page = pages.find(isOn) ?? pages[0];
-  const open = page.tabs.length > 1 ? page.tabs.find((t) => isTab(path, t.to))?.label : undefined;
+  const open = page.split || page.tabs.length > 1 ? page.tabs.find((t) => isTab(path, t.to))?.label : undefined;
   const sections = [...new Set(pages.map((p) => p.section))];
   const tutorial = pages[pages.length - 1];
-  const mainPages = pages.filter((p) => p.main), rest = pages.filter((p) => !p.main && p !== tutorial);
+  const mainPages = pages.filter((p) => p.main), rest = pages.filter((p) => !p.main && p !== tutorial).flatMap(menuItems);
 
   useEffect(() => { document.documentElement.classList.toggle('zite-badge', !!(window as { __ziteBranding?: boolean }).__ziteBranding); }, []);
   useEffect(() => { document.title = [open, page.label, app].filter(Boolean).join(' · '); }, [open, page.label, app]);
@@ -153,7 +157,7 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
   }, [path, comp]);
 
   const tone = (p: ShellPage) => p.label.toLowerCase();
-  const count = (p: ShellPage) => !!p.count && <span className="nav-count">{p.count}</span>;
+  const count = (p: Pick<ShellPage, 'count'>) => !!p.count && <span className="nav-count">{p.count}</span>;
   const tabs = page.tabs.length > 1 && (
     <nav ref={row} aria-label={page.label + ' tabs'} data-tour="tabs" className={cn('relative flex min-w-0 overflow-x-auto [scrollbar-width:none]', comp ? 'gap-1' : 'w-full px-1')}>
       {page.tabs.map((t) => {
@@ -192,8 +196,8 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
             {sections.map((name) => (
               <div key={name} className="space-y-1">
                 {!collapsed ? <p className="px-3 text-[10px] font-bold">{name}</p> : <div className="mx-auto h-px w-6 bg-border" />}
-                {pages.filter((p) => p.section === name).map((p) => (
-                  <Link key={p.label} to={p.tabs[0].to} title={p.label} data-page={tone(p)} aria-current={isOn(p) ? 'page' : undefined}
+                {pages.filter((p) => p.section === name).flatMap(menuItems).map((p) => (
+                  <Link key={p.label} to={p.tabs[0].to} title={p.label} data-page={p.page.toLowerCase()} aria-current={isOn(p) ? 'page' : undefined}
                     className={cn('menu-link relative flex items-center gap-3 rounded-xl px-3 text-sm font-semibold transition', collapsed && 'justify-center px-0')}>
                     <p.icon className="h-5 w-5 shrink-0" />{!collapsed && <span className="min-w-0 flex-1 truncate">{p.label}</span>}{count(p)}
                   </Link>
@@ -267,7 +271,7 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
           <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-3xl">
             <SheetHeader><SheetTitle className="truncate">{person}</SheetTitle><SheetDescription className="truncate">{role}</SheetDescription></SheetHeader>
             <div className="mt-4 grid grid-cols-3 gap-3">
-              {rest.map((p) => <Link key={p.label} to={p.tabs[0].to} data-page={tone(p)} onClick={() => setMore(false)} className={cn(tile, isOn(p) && 'ring-2 ring-primary')}><p.icon className="h-6 w-6 text-primary" />{p.label}</Link>)}
+              {rest.map((p) => <Link key={p.label} to={p.tabs[0].to} data-page={p.page.toLowerCase()} onClick={() => setMore(false)} className={cn(tile, isOn(p) && 'ring-2 ring-primary')}><p.icon className="h-6 w-6 text-primary" />{p.label}</Link>)}
               {actions.map((a) => <button key={a.label} className={tile} disabled={a.busy} onClick={() => { setMore(false); a.onClick(); }}><a.icon className="h-6 w-6 text-primary" />{a.label}</button>)}
               <button className={cn(tile, 'text-destructive')} onClick={onSignOut}><LogOut className="h-6 w-6" />Sign Out</button>
               <Link to={tutorial.tabs[0].to} onClick={() => setMore(false)} className={cn(tile, isOn(tutorial) && 'ring-2 ring-primary')}><CirclePlay className="h-6 w-6 text-primary" />Tutorial</Link>

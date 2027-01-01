@@ -12,6 +12,7 @@ import Payments from './pages/Payments';
 import CustomerMap from './pages/CustomerMap';
 import Expenses from './pages/Expenses';
 import RoutePlan from './pages/RoutePlan';
+import Suppliers from './pages/Suppliers';
 import Tutorial from './pages/Tutorial';
 import { useArchive } from './components/ArchiveButton';
 import { PAGES } from './lib/pages';
@@ -32,6 +33,7 @@ function Shell() {
         <Route path="/expenses" element={<Expenses />} />
         <Route path="/products" element={<Products />} />
         <Route path="/customers" element={<Customers />} />
+        <Route path="/suppliers" element={<Suppliers />} />
         <Route path="/map" element={<CustomerMap />} />
         <Route path="/routes" element={<RoutePlan />} />
         <Route path="/tutorial" element={<Tutorial />} />
