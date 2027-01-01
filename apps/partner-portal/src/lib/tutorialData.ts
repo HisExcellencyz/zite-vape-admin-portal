@@ -2,7 +2,7 @@
 // The pictures use sample data. Files are in the "tutorial" folder of the GitHub code repository.
 import type { Step } from '@project/components/app-shell/TutorialPlayer';
 
-export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@ed11bbb0848c64a33ccc9093828247420fa90f4b/tutorial/partner/';
+export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@f7c68a9e01ead09e414fb2751459d87d58d514f8/tutorial/partner/';
 export const STEPS: Step[] = [
  {
   "id": "welcome",
@@ -65,19 +65,19 @@ export const STEPS: Step[] = [
      "at": 0.25,
      "say": "The Catalog shows every product, with your price, and the recommended retail price.",
      "img": "web-912d8869bd.webp",
-     "spot": [ 37.67, 25.58, 15.09, 42.59]
+     "spot": [ 37.67, 25.31, 15.09, 42.59]
     },
     {
      "at": 5.78,
      "say": "Search by name, or click a category to see only those products.",
      "img": "web-912d8869bd.webp",
-     "spot": [ 22.42, 12.61, 35.78, 11.45]
+     "spot": [ 22.42, 12.34, 35.78, 11.45]
     },
     {
      "at": 10.16,
      "say": "Click Add to order on what you want. Click again to add one more.",
      "img": "web-f0b17cbf01.webp",
-     "spot": [ 38.37, 60.94, 13.69, 6.05]
+     "spot": [ 38.37, 60.67, 13.69, 6.05]
     },
     {
      "at": 14.44,
@@ -129,13 +129,13 @@ export const STEPS: Step[] = [
      "at": 0.25,
      "say": "Open Quick Order to finish. Every product is here in one list, so you can type all your quantities quickly.",
      "img": "web-aee0fc4eba.webp",
-     "spot": [ 22.5, 14.14, 75.94, 80.39]
+     "spot": [ 22.5, 14, 75.94, 80.39]
     },
     {
      "at": 7.2,
      "say": "Type how many you want of each product.",
      "img": "web-013a1f863c.webp",
-     "spot": [ 78.55, 29, 8.28, 5.53]
+     "spot": [ 78.55, 28.87, 8.28, 5.53]
     },
     {
      "at": 9.93,
@@ -193,13 +193,13 @@ export const STEPS: Step[] = [
      "at": 0.25,
      "say": "My Orders shows all your orders. The first tile is what you still have to pay.",
      "img": "web-ddbd6bef3c.webp",
-     "spot": [ 22.42, 11.22, 76.09, 10.71]
+     "spot": [ 22.42, 10.95, 76.09, 10.63]
     },
     {
      "at": 5.36,
      "say": "Click an order to open it.",
      "img": "web-74930f22e7.webp",
-     "spot": [ 22.5, 44.25, 75.94, 8.03]
+     "spot": [ 22.5, 43.9, 75.94, 8.03]
     },
     {
      "at": 7.42,
@@ -223,13 +223,13 @@ export const STEPS: Step[] = [
      "at": 0.25,
      "say": "My Orders shows all your orders. The first tile is what you still have to pay.",
      "img": "phone-37e900aaf7.webp",
-     "spot": [ 1.79, 12.18, 96.41, 18.57]
+     "spot": [ 1.79, 12.18, 96.41, 18.45]
     },
     {
      "at": 5.36,
      "say": "Tap an order to open it.",
      "img": "phone-37e900aaf7.webp",
-     "spot": [ 1.79, 51.01, 96.41, 13.59]
+     "spot": [ 1.79, 50.89, 96.41, 13.59]
     },
     {
      "at": 7.45,

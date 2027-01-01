@@ -46,14 +46,15 @@ export function printInvoice(o: Order) {
   const w = window.open('', '_blank');
   if (!w) return;
   w.document.write(`<html><head><title>Invoice ${orderCode(o.orderId)}</title><style>
-    body{font-family:Montserrat,Helvetica,Arial,sans-serif;color:#111;padding:40px}table{width:100%;border-collapse:collapse;margin-top:24px}
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;color:#111;padding:40px}table{width:100%;border-collapse:collapse;margin-top:24px}
     th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}.r{text-align:right}h1{margin:0}.muted{color:#666;font-size:13px}
     .tot{margin-top:16px;margin-left:auto;width:260px}.tot div{display:flex;justify-content:space-between;padding:4px 0}</style></head><body>
     <h1>Invoice ${orderCode(o.orderId)}</h1><div class="muted">${showDate(o.datePlaced)} · ${esc(o.status)}</div>
     <p><strong>Bill to: ${esc(o.customerName)}</strong><br/><span class="muted">${esc(o.customerAddress).replace(/\n/g, '<br/>')}<br/>${esc(o.customerEmail)}</span></p>
     <table><thead><tr><th>SKU</th><th>Product</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Total</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tot"><div><span>Total</span><strong>${money(o.total)}</strong></div><div><span>Paid</span><span>${money(o.paid)}</span></div><div><span>Balance due</span><strong>${money(o.balance)}</strong></div></div>
-    <script>window.onload=()=>window.print()</script></body></html>`);
+    <script>window.onload=()=>document.fonts.ready.then(()=>window.print())</script></body></html>`);
   w.document.close();
 }
 

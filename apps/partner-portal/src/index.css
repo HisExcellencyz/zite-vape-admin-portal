@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 
 @tailwind base;
@@ -42,7 +42,7 @@
     --radius: 0.75rem;
 
     --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-serif: 'Plus Jakarta Sans', Georgia, serif;
     --shadow-x: 0;
     --shadow-y: 1px;
