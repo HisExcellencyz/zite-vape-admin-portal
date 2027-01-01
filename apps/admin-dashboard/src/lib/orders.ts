@@ -18,7 +18,7 @@ export async function createOrderRecord(o: NewOrder, products: Awaited<ReturnTyp
     if (!p) throw new ZiteError('A product on this order no longer exists', 'BAD_REQUEST');
     return { ...l, product: p, unitPrice: l.unitPrice ?? p.basePrice ?? 0 };
   });
-  if (!lines.length) throw new ZiteError('Add at least one product line', 'BAD_REQUEST');
+  if (!lines.length) throw new ZiteError('Add at least one product', 'BAD_REQUEST');
   const customer = await zite.customers.findOne({ id: o.customerId });
   if (!customer) throw new ZiteError('Customer not found', 'BAD_REQUEST');
   const total = Math.round(lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0) * 100) / 100;

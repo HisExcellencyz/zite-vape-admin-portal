@@ -59,23 +59,23 @@ export default function NewOrderDialog({ open, onClose, onSaved }: { open: boole
           </div>
         </div>
         <div className="space-y-2">
-          <Label>Products</Label>
+          <Label className="block">Products</Label>
           {lines.map((l, i) => (
-            <div key={i} className="grid grid-cols-[1fr_80px_110px_auto] gap-2 items-center">
+            <div key={i} className="grid grid-cols-[1fr_1fr_auto] sm:grid-cols-[1fr_80px_110px_auto] gap-2 items-center">
               <Select value={l.productId} onValueChange={(v) => setLine(i, { productId: v, unitPrice: prod(v)?.basePrice ?? 0 })}>
-                <SelectTrigger><SelectValue placeholder="Product…" /></SelectTrigger>
+                <SelectTrigger className="col-span-3 sm:col-span-1"><SelectValue placeholder="Product…" /></SelectTrigger>
                 <SelectContent>{dir?.products.map((p) => <SelectItem key={p.id} value={p.id}>{p.sku} · {p.name} ({p.stock} left)</SelectItem>)}</SelectContent>
               </Select>
-              <Input type="number" min={1} value={l.quantity} onChange={(e) => setLine(i, { quantity: Math.max(0, Math.floor(Number(e.target.value))) })} />
-              <Input type="number" min={0} value={l.unitPrice} onChange={(e) => setLine(i, { unitPrice: Number(e.target.value) })} />
-              <Button size="icon" variant="ghost" onClick={() => setLines(lines.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4" /></Button>
+              <Input type="number" min={1} aria-label="Quantity" value={l.quantity} onChange={(e) => setLine(i, { quantity: Math.max(0, Math.floor(Number(e.target.value))) })} />
+              <Input type="number" min={0} aria-label="Unit price" value={l.unitPrice} onChange={(e) => setLine(i, { unitPrice: Number(e.target.value) })} />
+              <Button size="icon" variant="ghost" aria-label="Remove product" title="Remove product" onClick={() => setLines(lines.filter((_, j) => j !== i))}><Trash2 className="h-4 w-4" /></Button>
             </div>
           ))}
-          <Button size="sm" variant="outline" disabled={!dir} onClick={() => setLines([...lines, { productId: '', quantity: 1, unitPrice: 0 }])}><Plus className="h-4 w-4 mr-1" />Add line</Button>
+          <Button size="sm" variant="outline" disabled={!dir} onClick={() => setLines([...lines, { productId: '', quantity: 1, unitPrice: 0 }])}><Plus className="h-4 w-4 mr-1" />Add product</Button>
           {lines.length > 0 && <div className="text-xs text-muted-foreground">Qty · Unit price (KES, defaults to selling price)</div>}
         </div>
-        <DialogFooter className="items-center">
-          <span className="mr-auto font-semibold">Total {money(total)}</span>
+        <DialogFooter className="sm:items-center">
+          <span className="order-last py-2 font-semibold sm:order-none sm:mr-auto sm:py-0">Total {money(total)}</span>
           <Button variant="outline" onClick={onClose}>Cancel</Button>
           <Button disabled={!valid || busy} onClick={submit}>{busy && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Create order</Button>
         </DialogFooter>

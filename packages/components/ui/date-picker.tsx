@@ -11,8 +11,12 @@ import {
   PopoverContent,
 } from './popover';
 
-const DISPLAY_FORMAT = 'MMM d, yyyy';
+const DISPLAY_FORMAT = 'd MMM yyyy';
 const PARSE_FORMATS = [
+  'd MMM yyyy',
+  'd MMMM yyyy',
+  'd/M/yyyy',
+  'd/M/yy',
   'MMM d, yyyy',
   'MMMM d, yyyy',
   'M/d/yyyy',
@@ -108,7 +112,7 @@ function DatePicker({
             aria-expanded={open}
             aria-haspopup="dialog"
             aria-label={placeholder}
-            className="h-full w-full min-w-0 flex-1 bg-transparent px-3 py-1 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm"
+            className="h-full w-full min-w-0 flex-1 bg-transparent pl-2.5 pr-0 py-1 sm:px-3 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:text-sm"
             onFocus={() => {
               if (!open) setOpen(true);
             }}

@@ -10,7 +10,7 @@ import { Switch } from '@project/components/ui/switch';
 import LocationPicker, { LocationValue } from '@project/components/location-picker';
 import { Loader2, Navigation, ExternalLink, Flag, Download } from 'lucide-react';
 import { toast } from 'sonner';
-import PageHeader from '../components/PageHeader';
+import { PageHeader } from '@project/components/app-shell';
 import HeaderTools from '../components/HeaderTools';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@project/components/ui/dropdown-menu';
 import { routeXlsx, routePdf, routeSlides, RouteDoc } from '../lib/routeExport';
@@ -85,7 +85,7 @@ export default function RoutePlan() {
       }));
       overlays.current.forEach((o) => o.setMap(null));
       const path = (j.trips[0].geometry.coordinates as [number, number][]).map(([lng, lat]) => ({ lat, lng }));
-      const line = new google.maps.Polyline({ map: map.current, path, strokeColor: '#e11d74', strokeWeight: 5, strokeOpacity: 0.85 });
+      const line = new google.maps.Polyline({ map: map.current, path, strokeColor: '#b8434c', strokeWeight: 5, strokeOpacity: 0.85 });
       const markers = [new google.maps.Marker({ map: map.current, position: origin, label: 'S' }),
         ...visit.map((v, i) => new google.maps.Marker({ map: map.current, position: v.p, label: String(i + 1), title: v.c.company })),
         ...(endPt ? [new google.maps.Marker({ map: map.current, position: endPt, label: 'E' })] : [])];
@@ -105,7 +105,7 @@ export default function RoutePlan() {
 
   return (
     <div>
-      <PageHeader title="Route plan" subtitle="Pick a start point and customers; the stops are ordered for the shortest drive." />
+      <PageHeader subtitle="Pick a start point and customers; the stops are put in the best order" />
       <HeaderTools>
         <Button disabled={!ready || busy || start.lat == null || picked.size === 0 || (useEnd && end.lat == null)} onClick={planRoute}>
           {busy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Navigation className="h-4 w-4 mr-2" />}Plan best route
@@ -135,7 +135,7 @@ export default function RoutePlan() {
           </div>
           <div className="bg-card border border-border rounded-lg p-3">
             <div className="flex items-center justify-between mb-2"><Label>Customers ({picked.size}/{MAX_STOPS})</Label>
-              <button className="text-xs text-primary" onClick={() => setPicked(allOn ? new Set() : new Set(list.slice(0, MAX_STOPS).map((c) => c.id)))}>{allOn ? 'Clear' : 'Select all'}</button></div>
+              <button className="text-xs font-semibold underline underline-offset-2" onClick={() => setPicked(allOn ? new Set() : new Set(list.slice(0, MAX_STOPS).map((c) => c.id)))}>{allOn ? 'Clear' : 'Select all'}</button></div>
             <SearchInput className="mb-2" placeholder="Search customers…" value={q} onChange={setQ} />
             <div className="max-h-72 overflow-y-auto space-y-1">
               {!customers && <Loader2 className="h-4 w-4 animate-spin mx-auto my-4 text-muted-foreground" />}
@@ -150,7 +150,7 @@ export default function RoutePlan() {
           </div>
         </div>
         <div className="space-y-4">
-          <div className="relative h-[calc(100vh-10rem)] min-h-[420px] rounded-lg overflow-hidden border border-border">
+          <div className="relative h-[50dvh] min-h-[300px] lg:h-[calc(100dvh-13rem)] rounded-xl overflow-hidden border border-border">
             <div ref={mapEl} className="w-full h-full" />
             {!ready && <div className="absolute inset-0 flex items-center justify-center bg-muted text-sm text-muted-foreground">{apiKey ? 'Loading map…' : 'Google Maps is not connected.'}</div>}
           </div>

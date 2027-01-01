@@ -5,12 +5,12 @@ import DateRange, { Range, inRange } from '@project/components/date-range';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { money, exportRows, pick, num, isoDate } from '../lib/util';
-import { Stat } from './Pipeline';
 import SimpleTable from '../components/SimpleTable';
 import ExportMenu from '../components/ExportMenu';
 import ImportButton from '../components/ImportButton';
 import ExpenseDialog from '../components/ExpenseDialog';
-import PageHeader from '../components/PageHeader';
+import { showDate } from '@project/components/lib/dates';
+import { PageHeader, Stat, kes } from '@project/components/app-shell';
 import HeaderTools from '../components/HeaderTools';
 
 type Exp = ExpensesOutputType['expenses'][0];
@@ -36,20 +36,23 @@ export default function Expenses() {
 
   return (
     <div>
-      <PageHeader title="Expenses" stats={<Stat label={`Total · ${rows.length} expenses`} value={money(rows.reduce((s, e) => s + e.amount, 0))} />}>
+      <PageHeader subtitle="Rent, salaries, transport and other costs" stats={<>
+          <Stat tone="main" label={`Total · ${rows.length} expenses`} value={kes(rows.reduce((s, e) => s + e.amount, 0))} />
+          <Stat tone="blush" label="Largest expense" value={kes(Math.max(0, ...rows.map((e) => e.amount)))} />
+        </>}>
         <ImportButton label="Import" templateName="expenses" onRows={doImport}
           columns={['Description', 'Amount', 'Date', 'Category', 'Notes']}
           hint="Category: Rent, Salaries, Transport, Utilities, Marketing or Other."
           sampleRows={[{ Description: 'October shop rent', Amount: 45000, Date: '2026-10-01', Category: 'Rent', Notes: '' }]} />
         <ExportMenu label="Export" disabled={!rows.length} onExport={(f) => exportRows(rows.map((e) => ({ Description: e.description, Amount: e.amount, Date: e.date, Category: e.category, Notes: e.notes })), 'Expenses', 'expenses', f)} />
-        <Button onClick={() => setEdit('new')} className="bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]"><Plus className="h-4 w-4 mr-2" />Add expense</Button>
+        <Button onClick={() => setEdit('new')}><Plus className="h-4 w-4 mr-2" />Add expense</Button>
       </PageHeader>
       <HeaderTools><DateRange value={range} onChange={setRange} /></HeaderTools>
       <SimpleTable viewKey="expenses" rows={rows} loading={!exp} searchKeys={['description', 'category', 'notes']} onEdit={(e) => setEdit(e)}
         onDelete={async (e) => { setExp((x) => x?.filter((y) => y.id !== e.id) ?? null); try { await expensesApi({ action: 'delete', id: e.id }); toast.success('Deleted'); } catch { toast.error('Delete failed'); load(); } }}
         cols={[
           { key: 'description', label: 'Description' },
-          { key: 'date', label: 'Date', render: (e) => (e.date ? new Date(e.date).toLocaleDateString() : '') },
+          { key: 'date', label: 'Date', render: (e) => showDate(e.date) },
           { key: 'category', label: 'Category' },
           { key: 'amount', label: 'Amount', render: (e) => money(e.amount) },
           { key: 'notes', label: 'Notes' },

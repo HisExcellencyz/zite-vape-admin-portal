@@ -91,7 +91,7 @@ export default function CategoryRibbon({ categories, selected, onSelect, classNa
       className={cn(
         'inline-flex items-center gap-1 shrink-0 h-8 px-3 rounded-full border text-xs font-medium whitespace-nowrap transition-colors',
         i.state === 'active' && 'bg-primary text-primary-foreground border-primary',
-        i.state === 'parent' && 'border-primary/60 text-primary bg-primary/10',
+        i.state === 'parent' && 'border-primary/60 text-foreground bg-primary/10',
         (i.state === 'idle' || i.state === 'all') && 'bg-card border-border text-muted-foreground hover:border-primary/50 hover:text-foreground',
       )}
     >

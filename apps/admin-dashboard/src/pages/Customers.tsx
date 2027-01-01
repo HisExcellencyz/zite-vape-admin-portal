@@ -13,7 +13,7 @@ import { normText, phoneDigits } from '@project/components/search';
 import ExportMenu from '../components/ExportMenu';
 import ImportButton from '../components/ImportButton';
 import { toast } from 'sonner';
-import PageHeader from '../components/PageHeader';
+import { PageHeader, Stat, StatSkeletons, kes } from '@project/components/app-shell';
 import SimpleTable from '../components/SimpleTable';
 import LocationPicker from '@project/components/location-picker';
 import { money, exportRows, pick, num } from '../lib/util';
@@ -221,13 +221,17 @@ export default function Customers() {
 
   return (
     <div>
-      <PageHeader title="Customers">
+      <PageHeader subtitle="The businesses that order from you" stats={rows ? <>
+          <Stat tone="main" label="Customers" value={rows.length.toLocaleString('en-US')} />
+          <Stat tone="sky" label="Signed up on the Portal" value={String(rows.filter((c) => c.portalUsers).length)} />
+          <Stat tone="gold" label="Balance owed" value={kes(rows.reduce((s, c) => s + Math.max(0, c.balance), 0))} />
+        </> : <StatSkeletons n={3} />}>
           <ImportButton label="Import" templateName="customers" onRows={doImport} columns={CUST_COLS}
             hint="Existing customers with the same contact email are updated."
             sampleRows={[{ 'Company Name': 'Example Traders Ltd', 'Contact Email': 'buyer@example.co.ke', Phone: '+254712345678', 'Shipping Address': 'Moi Avenue, Nairobi', Latitude: -1.2841, Longitude: 36.8233, 'Plus Code': '6GCRQRM9+9V' }]} />
           <ExportMenu label="Export" disabled={!rows?.length} onExport={(fmt) => exportRows((rows ?? []).map((c) => ({ 'Company Name': c.company, 'Contact Email': c.email, Phone: c.phone, 'Shipping Address': c.address, Latitude: c.lat ?? '', Longitude: c.lng ?? '', 'Plus Code': c.plusCode, Orders: c.orders, Revenue: c.revenue, 'Total Balance': c.balance })), 'Customers', 'customers', fmt)} />
           <Button variant="outline" disabled={(rows?.length ?? 0) < 2} onClick={() => openMerge(null)}><Merge className="h-4 w-4 mr-2" />Merge</Button>
-          <Button onClick={() => setEdit('new')} className="bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]"><Plus className="h-4 w-4 mr-2" />Add customer</Button>
+          <Button onClick={() => setEdit('new')}><Plus className="h-4 w-4 mr-2" />Add customer</Button>
       </PageHeader>
 
       {dupes.length > 0 && (

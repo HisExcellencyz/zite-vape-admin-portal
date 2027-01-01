@@ -7,7 +7,7 @@ export default function ExportMenu({ label, disabled, onExport }: { label: strin
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button disabled={disabled} className="bg-secondary text-secondary-foreground hover:bg-secondary/85"><Download className="h-4 w-4 mr-2" />{label}</Button>
+        <Button variant="outline" disabled={disabled}><Download className="h-4 w-4 mr-2" />{label}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => onExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>

@@ -6,11 +6,12 @@ import { loadCatalog, clearCatalog } from '../lib/catalogCache';
 import { Input } from '@project/components/ui/input';
 import { Button } from '@project/components/ui/button';
 import { Skeleton } from '@project/components/ui/skeleton';
-import { Loader2, Search } from 'lucide-react';
+import { Loader2, Minus, Plus, Save, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart, money, orderCode } from '../lib/cart';
 import { ErrorState } from './Catalog';
 import DocDownload from '@project/components/documents';
+import { PageHeader, PageTools, kes, useComp } from '@project/components/app-shell';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
 
 export default function QuickOrder() {
@@ -21,6 +22,7 @@ export default function QuickOrder() {
   const [busy, setBusy] = useState<'' | 'draft' | 'submit'>('');
   const { cart, setCart } = useCart();
   const navigate = useNavigate();
+  const comp = useComp();
 
   useEffect(() => {
     Promise.all([loadCatalog(), getDraft({})])
@@ -68,21 +70,17 @@ export default function QuickOrder() {
   if (error) return <ErrorState message={error} />;
 
   return (
-    <div className="pb-28">
-      <div className="page-header sticky top-[4.5rem] z-10 -mt-4 px-4 sm:px-5 py-3 rounded-2xl border mb-4 space-y-2.5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-extrabold leading-tight text-gradient">Quick Order</h1>
-            <p className="text-xs text-muted-foreground">Enter quantities down the list, then submit the whole order.</p>
-          </div>
-          <SearchInput className="sm:w-72" placeholder="Filter by name, SKU or category…" value={q} onChange={setQ} />
-        </div>
+    <div className="flex flex-1 flex-col">
+      <PageHeader subtitle="Type how many you want of each product, then submit the whole order" />
+      <PageTools>
+        <SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} />
         <CategoryRibbon categories={categories} selected={cat} onSelect={setCat} />
-      </div>
-      <div className="bg-card border border-border rounded-lg overflow-auto max-h-[70vh]">
+      </PageTools>
+      {comp ? (
+      <div className="bg-card border border-border rounded-xl overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="text-xs text-muted-foreground border-b border-border sticky top-0 z-10 bg-card shadow-[0_1px_0_hsl(var(--border))]">
-            <tr><th className="text-left p-3">SKU</th><th className="text-left p-3">Product</th><th className="text-right p-3">Selling price</th><th className="text-right p-3">RRP</th><th className="text-right p-3">Stock</th><th className="text-right p-3 w-32">Qty</th><th className="text-right p-3">Line total</th></tr>
+          <thead className="whitespace-nowrap">
+            <tr><th className="text-left p-3">SKU</th><th className="text-left p-3">Product</th><th className="text-right p-3">Your price</th><th className="text-right p-3">RRP</th><th className="text-right p-3">Stock</th><th className="text-right p-3 w-32">Qty</th><th className="text-right p-3">Total</th></tr>
           </thead>
           <tbody>
             {!data && Array.from({ length: 6 }).map((_, i) => <tr key={i}><td colSpan={7} className="p-3"><Skeleton className="h-6" /></td></tr>)}
@@ -96,7 +94,7 @@ export default function QuickOrder() {
                   <td className="p-3 text-right">{p.stock.toLocaleString()}</td>
                   <td className="p-3 text-right">
                     {p.orderable ? (
-                      <Input type="number" min={0} max={p.stock} value={qty || ''} placeholder="0"
+                      <Input aria-label={`Quantity of ${p.name}`} type="number" min={0} max={p.stock} value={qty || ''} placeholder="0"
                         onChange={(e) => setQty(p.id, e.target.value, p.stock)} className="h-8 w-24 ml-auto text-right" />
                     ) : <span className="text-xs">Out of stock</span>}
                   </td>
@@ -107,20 +105,52 @@ export default function QuickOrder() {
           </tbody>
         </table>
       </div>
-      <div className="fixed bottom-0 inset-x-0 border-t border-border bg-background/95 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-end gap-4">
-          <span className="text-sm text-muted-foreground">{lines.length} items · {units.toLocaleString()} units</span>
-          <span className="font-semibold text-lg">Total {money(total)}</span>
-          <DocDownload variant="outline" disabled={units === 0} doc={() => ({
-            kind: 'Quote', number: `Q-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`, date: new Date(), customer: { name: data?.companyName ?? '' },
-            lines: lines.filter(([, n]) => n > 0).map(([id, n]) => { const p = priceMap.get(id)!; return { sku: p.sku, name: p.name, quantity: n, unitPrice: p.price }; }),
-          })} />
-          <Button variant="outline" disabled={!!busy} onClick={() => save(false)}>
-            {busy === 'draft' && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Save draft
-          </Button>
-          <Button disabled={!!busy || lines.length === 0 || overStock} onClick={() => save(true)}>
-            {busy === 'submit' && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Submit order
-          </Button>
+      ) : (
+      <div className="space-y-2">
+        {!data && Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-xl" />)}
+        {rows.map((p) => {
+          const qty = cart[p.id] ?? 0;
+          return (
+            <div key={p.id} className={`tile rounded-xl border border-border bg-card p-3 text-sm ${qty ? 'ring-2 ring-primary' : ''}`}>
+              <div className="font-semibold leading-snug">{p.name}</div>
+              <div className="mt-1 flex items-end justify-between gap-2">
+                <div className="min-w-0 text-xs text-muted-foreground">
+                  <div className="text-sm font-bold text-foreground">{money(p.price)}</div>
+                  {p.rrp != null && <div>RRP {money(p.rrp)}</div>}
+                  <div>{p.orderable ? `${p.stock.toLocaleString()} in stock` : 'Out of stock'}</div>
+                </div>
+                {p.orderable && (
+                  <div className="flex shrink-0 items-center gap-1">
+                    <Button size="icon" variant="outline" className="h-10 w-10" aria-label={`One less ${p.name}`} disabled={!qty} onClick={() => setQty(p.id, String(qty - 1), p.stock)}><Minus className="h-4 w-4" /></Button>
+                    <Input type="number" inputMode="numeric" min={0} max={p.stock} value={qty || ''} placeholder="0" aria-label={`Quantity of ${p.name}`} onChange={(e) => setQty(p.id, e.target.value, p.stock)} className="h-10 w-16 text-center" />
+                    <Button size="icon" className="h-10 w-10" aria-label={`One more ${p.name}`} disabled={qty >= p.stock} onClick={() => setQty(p.id, String(qty + 1), p.stock)}><Plus className="h-4 w-4" /></Button>
+                  </div>
+                )}
+              </div>
+              {qty > 0 && <div className="mt-2 border-t border-border pt-2 text-right font-semibold">{qty} × {money(p.price)} = {money(qty * p.price)}</div>}
+            </div>
+          );
+        })}
+      </div>
+      )}
+      {data && rows.length === 0 && <ErrorState message="No products match your search." />}
+      {/* The order so far: always in view at the bottom */}
+      <div className="mt-auto sticky bottom-0 z-20 -mx-3 -mb-3 pt-4 lg:-mx-6 lg:-mb-6">
+        <div className="order-bar flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border bg-background px-3 py-3 shadow-[0_-10px_24px_-18px_rgb(20_10_14/0.5)] lg:px-6">
+          <span className="mr-auto text-sm">{lines.length} product{lines.length === 1 ? '' : 's'} · {units.toLocaleString()} units</span>
+          <span className="text-lg font-bold">Total {kes(total)}</span>
+          <div className="grid w-full grid-cols-[auto_1fr_1fr] gap-2 sm:flex sm:w-auto">
+            <DocDownload variant="outline" disabled={units === 0} doc={() => ({
+              kind: 'Quote', number: `Q-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`, date: new Date(), customer: { name: data?.companyName ?? '' },
+              lines: lines.filter(([, n]) => n > 0).map(([id, n]) => { const p = priceMap.get(id)!; return { sku: p.sku, name: p.name, quantity: n, unitPrice: p.price }; }),
+            })} />
+            <Button variant="outline" disabled={!!busy} onClick={() => save(false)}>
+              {busy === 'draft' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Save draft
+            </Button>
+            <Button disabled={!!busy || lines.length === 0 || overStock} onClick={() => save(true)}>
+              {busy === 'submit' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}Submit
+            </Button>
+          </div>
         </div>
       </div>
     </div>

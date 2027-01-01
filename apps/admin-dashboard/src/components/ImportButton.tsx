@@ -46,7 +46,7 @@ export default function ImportButton({ label, templateName, columns, sampleRows,
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} className="bg-[hsl(var(--chart-4))] text-white hover:bg-[hsl(var(--chart-4)/0.85)]"><Upload className="h-4 w-4 mr-2" />{label}</Button>
+      <Button variant="outline" onClick={() => setOpen(true)}><Upload className="h-4 w-4 mr-2" />{label}</Button>
       <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
         <DialogContent>
           <DialogHeader>

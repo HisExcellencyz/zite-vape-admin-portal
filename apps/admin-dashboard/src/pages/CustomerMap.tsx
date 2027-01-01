@@ -3,7 +3,7 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { getDirectory, GetDirectoryOutputType } from 'zitejs/api';
 import { MapPin } from 'lucide-react';
 import { money } from '../lib/util';
-import PageHeader from '../components/PageHeader';
+import { PageHeader } from '@project/components/app-shell';
 
 type C = GetDirectoryOutputType['customers'][0];
 
@@ -55,16 +55,16 @@ export default function CustomerMap() {
 
   return (
     <div>
-      <PageHeader title="Addresses" subtitle="Pins use each customer's saved location pin, or their shipping address if no pin is set." />
+      <PageHeader subtitle="Each customer's saved pin, or their shipping address if there is no pin" />
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-4">
-        <div className="relative h-[calc(100vh-8rem)] min-h-[420px] rounded-lg overflow-hidden border border-border">
+        <div className="relative h-[55dvh] min-h-[300px] lg:h-[calc(100dvh-10rem)] rounded-xl overflow-hidden border border-border">
           <div ref={mapRef} className="w-full h-full" />
           {status && <div className="absolute inset-0 flex items-center justify-center bg-background/80 text-muted-foreground">{status}</div>}
         </div>
-        <div className="bg-card border border-border rounded-lg p-3 max-h-[calc(100vh-8rem)] overflow-y-auto space-y-2">
+        <div className="bg-card border border-border rounded-xl p-3 lg:max-h-[calc(100dvh-10rem)] overflow-y-auto space-y-2">
           {located.map(({ c, ok }) => (
             <div key={c.id} className="flex gap-2 text-sm border-b border-border pb-2">
-              <MapPin className={`h-4 w-4 mt-0.5 shrink-0 ${ok ? 'text-secondary' : 'text-muted-foreground'}`} />
+              <MapPin className={`h-4 w-4 mt-0.5 shrink-0 ${ok ? 'text-primary' : 'text-muted-foreground'}`} />
               <div><div className="font-medium">{c.company}</div><div className="text-xs text-muted-foreground">{ok ? c.address : 'Address missing or not found'}</div></div>
             </div>
           ))}

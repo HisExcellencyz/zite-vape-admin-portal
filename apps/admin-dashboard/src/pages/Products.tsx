@@ -12,7 +12,7 @@ import CategoriesDialog, { useCategories, Category } from '../components/Categor
 import ExportMenu from '../components/ExportMenu';
 import ImportButton from '../components/ImportButton';
 import { toast } from 'sonner';
-import PageHeader from '../components/PageHeader';
+import { PageHeader, Stat, StatSkeletons, kes } from '@project/components/app-shell';
 import SimpleTable from '../components/SimpleTable';
 import HeaderTools from '../components/HeaderTools';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
@@ -140,7 +140,11 @@ export default function Products() {
 
   return (
     <div>
-      <PageHeader title="Products">
+      <PageHeader subtitle="Prices, stock and categories of everything partners can order" stats={rows ? <>
+          <Stat tone="main" label="Products" value={rows.length.toLocaleString('en-US')} />
+          <Stat tone="sky" label="Stock at selling price" value={kes(rows.reduce((s, p) => s + p.stock * p.basePrice, 0))} />
+          <Stat tone={rows.some((p) => p.stock <= 0) ? 'rose' : 'mint'} label="Out of stock" value={String(rows.filter((p) => p.stock <= 0).length)} />
+        </> : <StatSkeletons n={3} />}>
           <ImportButton label="Import" templateName="product-catalog" onRows={doImport} columns={COLUMNS}
             hint="Existing products with the same SKU are updated. Image URL is optional. For a subcategory write the path, e.g. Vapes > Disposables."
             sampleRows={[
@@ -148,10 +152,10 @@ export default function Products() {
               { SKU: 'GS-002', 'Product Name': 'Example Refill Pack', Category: 'Accessories', 'Cost Price': 600, 'Selling Price': 950, RRP: 1200, 'Stock Level': 250, Status: 'Available', 'Image URL': '' },
             ]} />
           <ExportMenu label="Export" disabled={!rows?.length} onExport={doExport} />
-          <Button onClick={() => setEdit('new')} className="bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]"><Plus className="h-4 w-4 mr-2" />Add product</Button>
+          <Button onClick={() => setEdit('new')}><Plus className="h-4 w-4 mr-2" />Add product</Button>
       </PageHeader>
       <HeaderTools><CategoryRibbon categories={ribbonCats} selected={cat} onSelect={setCat} /></HeaderTools>
-      <SimpleTable tools={<Button variant="outline" className="h-9 border-[hsl(var(--primary))] text-[hsl(var(--primary))]" onClick={() => setCatsOpen(true)}><Tags className="h-4 w-4 mr-2" />Categories</Button>} viewKey="products" image={(p) => p.imageUrl || null} rows={shown.map((p) => ({ ...p, margin: p.basePrice > 0 ? ((p.basePrice - p.costPrice) / p.basePrice) * 100 : 0 }))} loading={!rows} searchKeys={['sku', 'name', 'category']} onEdit={({ margin: _m, ...r }) => setEdit(r)}
+      <SimpleTable tools={<Button variant="outline" className="h-9" onClick={() => setCatsOpen(true)}><Tags className="h-4 w-4 mr-2" />Categories</Button>} viewKey="products" image={(p) => p.imageUrl || null} rows={shown.map((p) => ({ ...p, margin: p.basePrice > 0 ? ((p.basePrice - p.costPrice) / p.basePrice) * 100 : 0 }))} loading={!rows} searchKeys={['sku', 'name', 'category']} onEdit={({ margin: _m, ...r }) => setEdit(r)}
         onDelete={async (p) => { setRows((r) => r?.filter((x) => x.id !== p.id) ?? null); try { await saveProduct({ id: p.id, delete: true }); toast.success('Deleted'); } catch { toast.error('Delete failed'); load(); } }}
         cols={[
           { key: 'name', label: 'Name' },

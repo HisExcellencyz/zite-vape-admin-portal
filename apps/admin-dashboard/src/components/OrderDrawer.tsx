@@ -10,6 +10,7 @@ import { Printer, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import DocDownload, { SalesDoc } from '@project/components/documents';
 import { format } from 'date-fns';
+import { showDate } from '@project/components/lib/dates';
 import { money, orderCode, STAGES, Status, printInvoice, Order } from '../lib/util';
 
 const METHODS = ['Bank Transfer', 'Mobile Money', 'Card', 'Cash'] as const;
@@ -85,11 +86,11 @@ export default function OrderDrawer({ order, onClose, onChanged }: { order: Orde
             <div className="mt-4 space-y-1 text-sm">
               <div className="flex justify-between"><span>Total</span><span className="font-semibold">{money(order.total)}</span></div>
               <div className="flex justify-between"><span>Paid</span><span>{money(order.paid)}</span></div>
-              <div className="flex justify-between"><span>Balance</span><span className="font-semibold text-secondary">{money(order.balance)}</span></div>
+              <div className="flex justify-between"><span>Balance</span><span className="font-bold">{money(order.balance)}</span></div>
             </div>
-            <h3 className="text-sm font-medium mt-6">Payments · {order.paymentStatus}</h3>
+            <h3 className="text-sm font-medium mt-6">Payments: {order.paymentStatus}</h3>
             {order.payments.map((p) => (
-              <div key={p.id} className="flex justify-between text-sm border-b border-border py-2"><span>{p.date ?? '—'} · {p.method}</span><span>{money(p.amount)}</span></div>
+              <div key={p.id} className="flex justify-between text-sm border-b border-border py-2"><span>{showDate(p.date) || '—'} · {p.method}</span><span>{money(p.amount)}</span></div>
             ))}
             {order.balance > 0 && <PaymentForm order={order} onDone={onChanged} />}
             <div className="grid grid-cols-2 gap-2 mt-6">

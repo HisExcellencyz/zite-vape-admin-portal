@@ -9,10 +9,9 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Plus, Printer, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import PageHeader from '../components/PageHeader';
+import { PageHeader, Stat, StatSkeletons, kes } from '@project/components/app-shell';
 import DateRange, { Range, inRange } from '@project/components/date-range';
 import { money, orderCode, printInvoice, exportRows, pick, num, isoDate } from '../lib/util';
-import { Stat, StatSkeletons } from './Pipeline';
 import HeaderTools from '../components/HeaderTools';
 import SimpleTable from '../components/SimpleTable';
 import ExportMenu from '../components/ExportMenu';
@@ -93,17 +92,17 @@ export default function Payments() {
 
   return (
     <div>
-      <PageHeader title="Payments & Receivables" stats={data ? (<>
-          <Stat label="Accounts Receivable" value={money(data.totals.receivable)} />
-          <Stat label="Deposits Collected" value={money(data.totals.deposits)} />
-          <Stat label="Total collected" value={money(data.orders.reduce((s, o) => s + o.paid, 0))} />
+      <PageHeader subtitle="What partners have paid and still owe" stats={data ? (<>
+          <Stat tone="main" label="Still to be paid" value={kes(data.totals.receivable)} />
+          <Stat tone="gold" label="Deposits collected" value={kes(data.totals.deposits)} />
+          <Stat tone="mint" label="Total collected" value={kes(data.orders.reduce((s, o) => s + o.paid, 0))} />
         </>) : <StatSkeletons n={3} />}>
           <ImportButton label="Import" templateName="payments" onRows={doImport}
             columns={['Order ID', 'Amount', 'Method', 'Date', 'Reference']}
             hint="Order ID can be written as ORD-0012 or 12. Method: Bank Transfer, Mobile Money, Card or Cash."
             sampleRows={[{ 'Order ID': 'ORD-0001', Amount: 5000, Method: 'Mobile Money', Date: '2026-10-01', Reference: 'QJK12345' }]} />
           <ExportMenu label="Export" disabled={!payments.length} onExport={(f) => exportRows(payments, 'Payments', 'payments', f)} />
-          <Button disabled={!data?.orders.length} onClick={() => setAdding(true)} className="bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]"><Plus className="h-4 w-4 mr-2" />Add payment</Button>
+          <Button disabled={!data?.orders.length} onClick={() => setAdding(true)}><Plus className="h-4 w-4 mr-2" />Add payment</Button>
       </PageHeader>
       <HeaderTools><DateRange value={range} onChange={setRange} /></HeaderTools>
       <SimpleTable viewKey="payments" rows={(data?.orders ?? []).filter((o) => inRange(o.datePlaced, range) || o.payments.some((p) => inRange(p.date, range)))} loading={!data} searchKeys={['customerName', 'status', 'paymentStatus']}
@@ -112,7 +111,7 @@ export default function Payments() {
           { key: 'customerName', label: 'Customer' }, { key: 'status', label: 'Status' },
           { key: 'total', label: 'Total', render: (o) => money(o.total) }, { key: 'paid', label: 'Paid', render: (o) => money(o.paid) },
           { key: 'balance', label: 'Balance', render: (o) => money(o.balance) }, { key: 'paymentStatus', label: 'Payment' },
-          { key: 'id', label: 'Invoice', render: (o) => <Button size="sm" variant="ghost" onClick={(e) => { e.stopPropagation(); printInvoice(o); }}><Printer className="h-4 w-4" /></Button> },
+          { key: 'id', label: 'Invoice', render: (o) => <Button size="sm" variant="ghost" aria-label="Print invoice" title="Print invoice" onClick={(e) => { e.stopPropagation(); printInvoice(o); }}><Printer className="h-4 w-4" /></Button> },
         ]} />
       <AddPaymentDialog open={adding} orders={data?.orders ?? []} onClose={() => setAdding(false)} onSaved={load} />
     </div>

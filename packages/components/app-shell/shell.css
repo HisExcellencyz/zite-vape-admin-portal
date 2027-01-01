@@ -1,0 +1,143 @@
+/* The look shared by the Admin Dashboard and the Partner Portal: the logo's red and charcoal, softened,
+   with the flavour colours (berry, honey, mint, grape) and a touch of blue. */
+
+/* One colour per page. <html data-page> colours the open page's buttons, tabs, tables and main tile;
+   the same attribute on a menu link colours that link. --sec-l is for light screens, --sec-d for dark ones. */
+:root, [data-page='dashboard'], [data-page='catalog'] { --sec-l: 354 50% 40%; --sec-d: 2 62% 75%; --soft-l: 2 60% 94%; --soft-d: 354 24% 20%; }
+[data-page='orders'], [data-page='quick order'], [data-page='tutorial'] { --sec-l: 208 52% 34%; --sec-d: 204 56% 73%; --soft-l: 204 55% 92%; --soft-d: 208 27% 21%; }
+[data-page='products'], [data-page='my orders'] { --sec-l: 30 58% 32%; --sec-d: 37 60% 67%; --soft-l: 38 60% 90%; --soft-d: 32 26% 19%; }
+[data-page='money'] { --sec-l: 160 42% 25%; --sec-d: 154 34% 61%; --soft-l: 152 33% 89%; --soft-d: 158 23% 17%; }
+[data-page='customers'] { --sec-l: 282 30% 38%; --sec-d: 282 44% 80%; --soft-l: 282 40% 94%; --soft-d: 282 20% 22%; }
+
+html:root {
+  --background: 20 24% 98%; --foreground: 350 18% 12%; --card: 0 0% 100%; --card-foreground: 350 18% 12%; --popover: 0 0% 100%; --popover-foreground: 350 18% 12%;
+  --primary: var(--sec-l); --primary-foreground: 0 0% 100%; --ring: var(--sec-l);
+  --secondary: 40 66% 74%; --secondary-foreground: 0 0% 0%; --accent: var(--soft-l); --accent-foreground: 0 0% 0%;
+  --muted: 10 16% 95%; --muted-foreground: 350 7% 36%; --border: 350 12% 86%; --input: 350 12% 80%;
+  --destructive: 0 58% 42%; --destructive-foreground: 0 0% 100%;
+  --chart-1: 354 48% 56%; --chart-2: 38 62% 60%; --chart-3: 206 50% 50%; --chart-4: 158 42% 38%;
+  --title-gradient: linear-gradient(100deg, hsl(350 30% 16%), hsl(var(--sec-l)) 60%, hsl(206 52% 40%));
+}
+html:root.dark {
+  --background: 340 10% 9%; --foreground: 20 16% 95%; --card: 345 10% 13%; --card-foreground: 20 16% 95%; --popover: 345 10% 13%; --popover-foreground: 20 16% 95%;
+  --primary: var(--sec-d); --primary-foreground: 0 0% 0%; --ring: var(--sec-d);
+  --secondary: 38 58% 66%; --secondary-foreground: 0 0% 0%; --accent: var(--soft-d); --accent-foreground: 0 0% 100%;
+  --muted: 345 9% 18%; --muted-foreground: 15 9% 72%; --border: 345 9% 25%; --input: 345 9% 31%;
+  --destructive: 0 68% 70%; --destructive-foreground: 0 0% 0%;
+  --chart-1: 2 58% 68%; --chart-2: 40 60% 64%; --chart-3: 204 54% 64%; --chart-4: 154 38% 56%;
+  --title-gradient: linear-gradient(100deg, #fff, hsl(var(--sec-d)) 60%, hsl(204 60% 76%));
+}
+body { background-image: radial-gradient(1000px 560px at 105% -12%, hsl(var(--primary) / 0.09), transparent 62%), radial-gradient(800px 480px at -8% 108%, hsl(206 60% 50% / 0.07), transparent 60%); }
+
+/* The dark side panel and phone top bar: charcoal with a red glow and a hint of blue, in both themes. */
+.side-dark {
+  --foreground: 0 0% 100%; --muted-foreground: 0 0% 100%; --muted: 350 14% 25%; --border: 350 12% 31%; --primary: 2 62% 75%; --primary-foreground: 0 0% 0%;
+  --title-gradient: linear-gradient(100deg, #fff, hsl(var(--sec-d)) 60%, hsl(38 66% 72%));
+  color: #fff; background-color: hsl(345 14% 11%); box-shadow: 0 20px 50px -30px hsl(350 40% 12%);
+  background-image: radial-gradient(circle at 100% 0%, hsl(356 58% 44% / 0.42), transparent 46%), radial-gradient(circle at 0% 100%, hsl(206 58% 44% / 0.36), transparent 42%), linear-gradient(170deg, hsl(350 14% 19%), hsl(230 12% 9%) 75%);
+}
+.panel-logo { height: clamp(2.75rem, calc(12vh - 1.6rem), 4.9rem); }
+.panel-nav a { padding-block: clamp(0.3rem, calc(3.2vh - 0.75rem), 0.8rem); }
+.panel-nav > * > * + * { margin-top: clamp(0.125rem, calc(1.6vh - 0.45rem), 0.5rem); }
+.panel-nav > * + * { margin-top: clamp(0.4rem, calc(6vh - 1.5rem), 1.75rem); }
+.menu-link svg { color: hsl(var(--sec-d)); }
+.menu-link:hover { background-color: hsl(var(--sec-d) / 0.16); }
+.menu-link[aria-current='page'], .menu-link[aria-current='page']:hover { background-color: hsl(var(--sec-d)); color: #000; box-shadow: 0 10px 24px -12px hsl(var(--sec-d) / 0.9); }
+.menu-link[aria-current='page'] svg { color: #000; }
+.bar-link, .bar-link svg { color: hsl(var(--sec-l)); }
+.dark .bar-link, .dark .bar-link svg { color: hsl(var(--sec-d)); }
+.bar-link[aria-current='page'] { background-color: hsl(var(--sec-l)); }
+.bar-link[aria-current='page'], .bar-link[aria-current='page'] svg { color: #fff; }
+.dark .bar-link[aria-current='page'] { background-color: hsl(var(--sec-d)); }
+.dark .bar-link[aria-current='page'], .dark .bar-link[aria-current='page'] svg { color: #000; }
+.nav-count { display: flex; min-width: 1.25rem; height: 1.25rem; align-items: center; justify-content: center; border-radius: 999px; padding: 0 0.3rem; font-size: 11px; font-weight: 700; line-height: 1; background: hsl(40 66% 74%); color: #000; }
+.bar-link .nav-count, .menu-link.justify-center .nav-count { position: absolute; top: 0; left: calc(50% + 0.4rem); }
+
+/* The frozen header: a wash of the page's colour with a hint of blue. */
+.page-bar { background-color: hsl(var(--background)); background-image: linear-gradient(100deg, hsl(var(--primary) / 0.18), hsl(206 80% 55% / 0.08) 60%, hsl(var(--primary) / 0.05)); border-bottom-color: hsl(var(--primary) / 0.35); }
+.page-bar [data-tour='tabs'] [aria-current='page'] { background-color: hsl(var(--primary) / 0.16); border-radius: 0.6rem 0.6rem 0 0; }
+.page-bar button { height: 2.25rem; }
+
+/* Titles: normal letters in a soft gradient. */
+:is(.page-bar, .side-dark) h1, :is(main, [role='dialog'], [role='alertdialog']) :is(h1, h2, h3), .section-title {
+  background-image: var(--title-gradient) !important; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  width: fit-content; max-width: 100%; text-transform: none; letter-spacing: -0.01em;
+}
+.page-bar h1 { font-size: 1.6rem; line-height: 1.2; padding-bottom: 0.1em; }
+.side-dark h1 { font-size: 1.25rem; margin-inline: auto; }
+
+/* Calm surfaces: one soft outline on every card, no moving glows. */
+.bg-card.border.border, .tile.tile { background-image: none; border-color: hsl(var(--primary) / 0.26) !important; box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05); transform: none; }
+.bg-card.border.border:hover, .tile.tile:hover { border-color: hsl(var(--primary) / 0.6) !important; box-shadow: 0 6px 20px -14px hsl(var(--foreground) / 0.35); transform: none; }
+
+/* Number tiles: full, soft colours. Black text on the bright ones, white on the dark one. */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.stat-tile.stat-tile { --foreground: 0 0% 0%; border: 0; border-radius: 1rem; padding: 0.8rem 1rem; box-shadow: 0 14px 30px -22px hsl(var(--v2)); background: linear-gradient(135deg, hsl(var(--v1)), hsl(var(--v2))) !important; color: #000; }
+.stat-tile.stat-tile::before, .stat-tile.stat-tile::after { display: none; }
+.stat-tile.stat-tile .stat-label { font-size: 0.75rem; font-weight: 600; line-height: 1.25; letter-spacing: normal; text-transform: none; white-space: normal; color: inherit; }
+.stat-tile.stat-tile .stat-value { margin-top: 0.2rem; font-size: 1.15rem; font-weight: 800; color: inherit; }
+.stat-tile.tile-main { color: #fff; background: radial-gradient(circle at 96% 4%, hsl(206 60% 62% / 0.3), transparent 45%), linear-gradient(135deg, hsl(var(--sec-l)), color-mix(in srgb, hsl(var(--sec-l)), #000 42%)) !important; }
+.tile-gold { --v1: 44 66% 80%; --v2: 36 62% 72%; }
+.tile-sky { --v1: 198 56% 82%; --v2: 206 54% 77%; }
+.tile-mint { --v1: 140 34% 81%; --v2: 156 31% 72%; }
+.tile-mango { --v1: 28 62% 80%; --v2: 16 58% 77%; }
+.tile-blush { --v1: 352 56% 87%; --v2: 344 50% 81%; }
+.tile-lilac { --v1: 276 46% 87%; --v2: 268 42% 81%; }
+.tile-rose { --v1: 6 60% 82%; --v2: 356 54% 76%; }
+
+/* Search, dates and filters: stay under the header while the page scrolls on computers. */
+.page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.page-tools:empty { display: none; }
+
+/* Order codes and SKUs: the normal letters, in one piece. */
+:is(main, [role='dialog']) .font-mono { font-family: inherit; white-space: nowrap; }
+/* Pop-ups: nothing wider than the screen, headings on the left. */
+[role='dialog'] .grid > * { min-width: 0; overflow-wrap: anywhere; }
+[role='dialog'] [role='combobox'] > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[role='dialog'] > .flex-col.text-center { text-align: left; }
+
+/* Tables: a coloured heading row in normal letters, and faint stripes. */
+main table thead th, main table thead th button { font-size: 0.75rem; font-weight: 700; letter-spacing: normal; text-transform: none; color: hsl(var(--foreground)); }
+main table thead { background-color: color-mix(in srgb, hsl(var(--primary)) 15%, hsl(var(--card))) !important; }
+main table tbody tr:nth-child(even) { background-color: hsl(var(--primary) / 0.045); }
+main table tbody tr:hover { background-color: hsl(var(--primary) / 0.1); }
+
+/* Text on buttons is black or white, never coloured, and their small text matches it. */
+button:not([role='combobox']), [role='tablist'], [data-tour='tabs'] { --muted-foreground: var(--foreground); }
+[role='tab'][data-state='active'][data-state='active'] { background-color: hsl(var(--primary)) !important; color: hsl(var(--primary-foreground)) !important; box-shadow: none !important; }
+
+/* Computers (mouse or trackpad) always get the side panel, however narrow the window.
+   The top bar and the bottom icons are for phones and tablets only. */
+@media (min-width: 1024px), (min-width: 500px) and (hover: hover) and (pointer: fine) {
+  .phone-only { display: none !important; }
+  .comp-only { display: flex !important; }
+  .page-tools { position: sticky; top: 0; z-index: 20; margin-inline: -1.5rem; padding: 0.6rem 1.5rem; background-color: hsl(var(--background)); }
+  html.zite-badge main { padding-bottom: 3rem; }
+  html.zite-badge main:has(.order-bar) { padding-bottom: 0; }
+  html.zite-badge .order-bar { padding-right: 12rem; }
+}
+@media (min-width: 500px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .comp-row { flex-direction: row; }
+  .page-tools { margin-inline: -0.75rem; padding-inline: 0.75rem; }
+}
+
+@media (max-width: 1023px) { .animate-rise { animation: none; } }
+@media (max-width: 639px) {
+  /* Phones zoom into boxes with smaller text. */
+  input, select, textarea { font-size: 16px !important; }
+  .stat-row { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .stat-row > :only-child, .stat-row > :last-child:nth-child(odd):not(.col-span-2 ~ *) { grid-column: 1 / -1; }
+  .stat-tile.stat-tile { padding: 0.65rem 0.8rem; }
+  .stat-tile.stat-tile .stat-value { font-size: 1.02rem; }
+  [role='dialog'] > *, [role='dialog'] form > * { min-width: 0; }
+  /* The page's buttons: the name in small letters under the icon. */
+  .page-actions :is(button, a):has(> svg):not([role='combobox']) { flex-direction: column; justify-content: center; gap: 0.25rem; min-width: 3.5rem; height: 3rem; padding: 0 0.5rem; font-size: 10px; font-weight: 600; line-height: 1; white-space: nowrap; }
+  .page-actions :is(button, a):not([role='combobox']) > svg { width: 1.25rem; height: 1.25rem; margin: 0; }
+}
+
+/* Zite's Free plan badge floats over the bottom right corner. While it is shown (html.zite-badge),
+   the phone bar and pop-ups stay clear of it. */
+@media (max-width: 1023px) {
+  html.zite-badge nav[aria-label='Main'] { padding-bottom: 4.25rem; }
+  html.zite-badge [role='dialog'].rounded-t-3xl { padding-bottom: 5rem; }
+}

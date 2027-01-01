@@ -1,3 +1,4 @@
+import { showDate } from '../lib/dates';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import * as XLSX from 'xlsx';
 import { Document, Packer, Paragraph, Table, TableRow, TableCell, TextRun, WidthType, AlignmentType, HeadingLevel } from 'docx';
@@ -38,7 +39,7 @@ async function pdf(d: SalesDoc) {
     const t = clean(s); page.drawText(t, { x: right ? x - f.widthOfTextAtSize(t, size) : x, y, size, font: f, color: rgb(0.1, 0.1, 0.1) });
   };
   text(SELLER, 50, 11, bold); text(d.kind.toUpperCase(), 545, 22, bold, true); y -= 24;
-  text(`${d.kind} no. ${d.number}`, 545, 10, font, true); y -= 14; text(d.date.toLocaleDateString(), 545, 10, font, true); y -= 30;
+  text(`${d.kind} no. ${d.number}`, 545, 10, font, true); y -= 14; text(showDate(d.date), 545, 10, font, true); y -= 30;
   text('Bill to', 50, 9, bold); y -= 14;
   for (const s of [d.customer.name, ...(d.customer.address ?? '').split('\n'), d.customer.email ?? '', d.customer.phone ?? ''].filter(Boolean)) { text(s, 50); y -= 13; }
   y -= 16;
@@ -58,7 +59,7 @@ async function pdf(d: SalesDoc) {
 }
 
 function xlsx(d: SalesDoc) {
-  const aoa: (string | number)[][] = [[SELLER], [`${d.kind} ${d.number}`], ['Date', d.date.toLocaleDateString()], ['Customer', d.customer.name],
+  const aoa: (string | number)[][] = [[SELLER], [`${d.kind} ${d.number}`], ['Date', showDate(d.date)], ['Customer', d.customer.name],
     ['Email', d.customer.email ?? ''], ['Address', d.customer.address ?? ''], [], ['SKU', 'Product', 'Quantity', 'Unit Price (KES)', 'Line Total (KES)'],
     ...d.lines.map((l) => [l.sku, l.name, l.quantity, l.unitPrice, l.quantity * l.unitPrice]), [], ...totals(d).map(([k, v]) => ['', '', '', k, v])];
   const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 14 }, { wch: 36 }, { wch: 10 }, { wch: 18 }, { wch: 20 }];
@@ -73,7 +74,7 @@ async function docx(d: SalesDoc) {
   ] });
   const p = (t: string, bold = false) => new Paragraph({ children: [new TextRun({ text: t, bold })] });
   const doc = new Document({ styles: { default: { document: { run: { font: 'Montserrat', size: 20 } } } }, sections: [{ children: [
-    p(SELLER, true), new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(`${d.kind} ${d.number}`)] }), p(d.date.toLocaleDateString()), p(''),
+    p(SELLER, true), new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun(`${d.kind} ${d.number}`)] }), p(showDate(d.date)), p(''),
     p('Bill to', true), p(d.customer.name), ...(d.customer.address ?? '').split('\n').filter(Boolean).map((s) => p(s)),
     ...[d.customer.email, d.customer.phone].filter(Boolean).map((s) => p(s!)), p(''), table, p(''),
     ...totals(d).map(([k, v]) => new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: `${k}: `, bold: true }), new TextRun(v)] })),
@@ -93,7 +94,7 @@ export default function DocDownload({ doc, disabled, className, variant = 'defau
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant={variant} disabled={disabled} className={className}><Download className="h-4 w-4 mr-2" />Download {doc().kind.toLowerCase()}</Button>
+        <Button type="button" variant={variant} disabled={disabled} className={className}><Download className="h-4 w-4 mr-2" /><span className="hidden sm:inline">Download&nbsp;</span>{doc().kind}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => run('pdf')}>PDF (.pdf)</DropdownMenuItem>

@@ -7,6 +7,7 @@ import { Skeleton } from '@project/components/ui/skeleton';
 import { Package, Plus, Check, LayoutGrid, List } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart, money } from '../lib/cart';
+import { PageHeader, PageTools } from '@project/components/app-shell';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
 
 type Product = GetCatalogOutputType['products'][0];
@@ -33,7 +34,7 @@ function ProductCard({ p, inCart, onAdd }: { p: Product; inCart: number; onAdd: 
         {p.rrp != null && <span className="text-xs text-muted-foreground">RRP {money(p.rrp)}</span>}
       </div>
       <Button
-        className={`mt-auto w-full h-9 text-xs ${p.orderable ? 'bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]' : ''}`}
+        className="mt-auto w-full h-9 text-xs"
         size="sm"
         disabled={!p.orderable || inCart >= p.stock}
         onClick={onAdd}
@@ -57,14 +58,15 @@ function ProductRow({ p, inCart, onAdd }: { p: Product; inCart: number; onAdd: (
       </div>
       <div className="flex-1 min-w-0">
         <div className="font-medium truncate">{p.name}</div>
-        <div className="text-xs text-muted-foreground font-mono">SKU {p.sku} · {p.category}</div>
+        <div className="text-xs text-muted-foreground truncate">SKU {p.sku} · {p.category}</div>
+        <div className="font-semibold sm:hidden">{money(p.price)}</div>
       </div>
       <div className="text-right hidden sm:block">
         <div className="font-semibold">{money(p.price)}</div>
         {p.rrp != null && <div className="text-xs text-muted-foreground">RRP {money(p.rrp)}</div>}
       </div>
       <div className="text-xs text-muted-foreground w-24 text-right hidden md:block">{p.orderable ? `${p.stock.toLocaleString()} in stock` : 'Out of stock'}</div>
-      <Button size="sm" className={`h-8 text-xs ${p.orderable ? 'bg-[hsl(var(--chart-3))] text-white hover:bg-[hsl(var(--chart-3)/0.85)]' : ''}`} disabled={!p.orderable || inCart >= p.stock} onClick={onAdd} variant={p.orderable ? 'default' : 'secondary'}>
+      <Button size="sm" className="h-8 text-xs" disabled={!p.orderable || inCart >= p.stock} onClick={onAdd} variant={p.orderable ? 'default' : 'secondary'}>
         {!p.orderable ? 'Unavailable' : inCart > 0 ? <><Check className="h-4 w-4 mr-1" />{inCart}</> : <><Plus className="h-4 w-4 mr-1" />Add</>}
       </Button>
     </div>
@@ -97,22 +99,15 @@ export default function Catalog() {
 
   return (
     <div>
-      <div className="page-header sticky top-[4.5rem] z-10 -mt-4 px-4 sm:px-5 py-3 rounded-2xl border mb-3 space-y-2.5">
-        <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
-          <div className="shrink-0">
-            <h1 className="text-2xl font-extrabold leading-tight text-gradient">{data ? `Welcome, ${data.companyName}` : 'Catalog'}</h1>
-            <p className="text-xs text-muted-foreground">Browse the full product catalog.</p>
-          </div>
-          <div className="flex gap-2 flex-1">
-            <SearchInput className="flex-1" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} />
-            <div className="flex rounded-md border border-border p-0.5 shrink-0">
-              <Button size="icon" variant={view === 'grid' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('grid')} aria-label="Grid view"><LayoutGrid className="h-4 w-4" /></Button>
-              <Button size="icon" variant={view === 'list' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('list')} aria-label="List view"><List className="h-4 w-4" /></Button>
-            </div>
-          </div>
+      <PageHeader subtitle={data ? `Welcome, ${data.companyName}. Add products here, then finish in Quick Order.` : 'Loading your catalog'} />
+      <PageTools>
+        <SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} />
+        <div className="flex rounded-md border border-border p-0.5 shrink-0">
+          <Button size="icon" variant={view === 'grid' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('grid')} aria-label="Grid view"><LayoutGrid className="h-4 w-4" /></Button>
+          <Button size="icon" variant={view === 'list' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('list')} aria-label="List view"><List className="h-4 w-4" /></Button>
         </div>
         <CategoryRibbon categories={categories} selected={cat} onSelect={setCat} />
-      </div>
+      </PageTools>
       {/* Tiles are 50% wider than before (up to 5 per row instead of 8) */}
       <div className={view === 'grid' ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3' : 'space-y-2'}>
         {!data && Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} className={view === 'grid' ? 'h-80 rounded-xl' : 'h-16 rounded-lg'} />)}

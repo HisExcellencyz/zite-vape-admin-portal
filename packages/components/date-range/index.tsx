@@ -20,12 +20,12 @@ export function inRange(value: string | null | undefined, r: Range) {
 /** Start/end date pickers. Results include both selected days. */
 export default function DateRange({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <div className="w-40"><DatePicker placeholder="Start date" value={value.from} onChange={(from) => onChange({ ...value, from })} /></div>
+    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <div className="w-[8.9rem] sm:w-40"><DatePicker placeholder="Start date" value={value.from} onChange={(from) => onChange({ ...value, from })} /></div>
       <span className="text-xs text-muted-foreground">to</span>
-      <div className="w-40"><DatePicker placeholder="End date" value={value.to} onChange={(to) => onChange({ ...value, to })} /></div>
+      <div className="w-[8.9rem] sm:w-40"><DatePicker placeholder="End date" value={value.to} onChange={(to) => onChange({ ...value, to })} /></div>
       {(value.from || value.to) && (
-        <Button size="icon" variant="ghost" className="h-8 w-8" onClick={() => onChange({})} aria-label="Clear dates"><X className="h-4 w-4" /></Button>
+        <Button size="icon" variant="ghost" className="h-8 w-7" onClick={() => onChange({})} aria-label="Clear dates"><X className="h-4 w-4" /></Button>
       )}
     </div>
   );

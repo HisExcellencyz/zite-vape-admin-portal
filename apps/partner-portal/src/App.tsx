@@ -1,76 +1,44 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getMyCompany, GetMyCompanyOutputType } from 'zitejs/api';
 import { loadCatalog } from './lib/catalogCache';
 import CompanySetup from './components/CompanySetup';
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { useAuth, loginWithRedirect, logout } from 'zitejs/auth';
 import { Toaster } from '@project/components/ui/sonner';
-import { Button } from '@project/components/ui/button';
-import { LogOut, Loader2 } from 'lucide-react';
+import AppShell from '@project/components/app-shell';
+import { CirclePlay, ClipboardList, Loader2, Package, ShoppingCart } from 'lucide-react';
 import Catalog from './pages/Catalog';
 import QuickOrder from './pages/QuickOrder';
 import MyOrders from './pages/MyOrders';
+import Tutorial from './pages/Tutorial';
 import { useCart } from './lib/cart';
-import ThemeToggle from './components/ThemeToggle';
+import { LANDING_BG, LOGO_BADGE, LOGO_WIDE } from './lib/brand';
 import LandingBackdrop from './components/LandingBackdrop';
 
-export const LANDING_BG = 'https://files.zite.com/orgid-811092/base-e9ed7799171d5ba9/fieldid-fpTxbibVgbh/oarGTk6CaSUpqzkxCxxmdC/gshock-landing-bg.webp';
+const Brand = () => <span className="inline-flex rounded-2xl bg-black px-4 py-2 shadow-md"><img src={LOGO_WIDE} alt="G-Shock Vapes" className="h-16 object-contain" /></span>;
 
-const LOGO = 'https://images.fillout.com/orgid-875710/flowpublicid-cruasebupv/widgetid-default/xf69MFSoK1nkWDgsfckrRV/G-Shock-Vapes-Logo.png';
-
-function Brand() {
-  return (
-    <div className="flex items-center gap-3 font-semibold min-w-0">
-      <span className="relative shrink-0">
-        <span className="absolute -inset-1 rounded-xl bg-gradient-to-br from-primary/60 to-secondary/60 blur-md opacity-70" />
-        <img src={LOGO} alt="G-Shock Vapes" className="relative h-9 w-9 rounded-xl object-cover ring-1 ring-white/20" />
-      </span>
-      <span className="hidden sm:block leading-tight">
-        <span className="block text-sm font-extrabold text-gradient">G-Shock Vapes</span>
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Partner Portal</span>
-      </span>
-    </div>
-  );
-}
-
-function Nav() {
+function Shell({ company }: { company: string }) {
+  const { pathname } = useLocation();
+  const { user } = useAuth();
   const { cart } = useCart();
   const count = Object.keys(cart).length;
-  const link = ({ isActive }: { isActive: boolean }) => `nav-item ${isActive ? 'is-active' : ''}`;
+  // The menu: the first three are the phone's bottom icons; the Tutorial stays last, under More.
+  const pages = useMemo(() => [
+    { label: 'Catalog', icon: Package, section: 'Shop', main: true, tabs: [{ to: '/', label: 'Catalog' }] },
+    { label: 'Quick Order', icon: ShoppingCart, section: 'Shop', main: true, count, tabs: [{ to: '/quick-order', label: 'Quick Order' }] },
+    { label: 'My Orders', icon: ClipboardList, section: 'My account', main: true, tabs: [{ to: '/orders', label: 'My Orders' }] },
+    { label: 'Tutorial', icon: CirclePlay, section: 'Help', tabs: [{ to: '/tutorial', label: 'Tutorial' }] },
+  ], [count]);
   return (
-    <header className="sticky top-0 z-20 px-3 sm:px-6 pt-3">
-      <div className="glass top-nav max-w-7xl mx-auto h-14 px-3 sm:px-4 rounded-2xl border border-border/60 flex items-center justify-between gap-3 shadow-[0_18px_44px_-28px_hsl(var(--primary)/0.7)]">
-        <Brand />
-        <nav className="flex items-center gap-1">
-          <NavLink to="/" end className={link} data-tone="pink">Catalog</NavLink>
-          <NavLink to="/quick-order" className={link} data-tone="blue">
-            Quick Order{count > 0 && <span className="rounded-full bg-secondary text-secondary-foreground px-1.5 min-w-[1.25rem] text-center text-[10px] font-bold leading-5 shadow-[0_0_12px_hsl(var(--secondary)/0.7)]">{count}</span>}
-          </NavLink>
-          <NavLink to="/orders" className={link} data-tone="gold">My Orders</NavLink>
-        </nav>
-        <div className="flex items-center gap-1"><ThemeToggle />
-          <Button variant="ghost" size="sm" onClick={() => logout()}>
-            <LogOut /><span className="hidden sm:inline">Sign out</span>
-          </Button></div>
-      </div>
-    </header>
-  );
-}
-
-function Pages() {
-  const location = useLocation();
-  const landing = location.pathname === '/';
-  return (
-    <>
-    <LandingBackdrop src={LANDING_BG} position="18% center" opacity={0.1} />
-    <main key={location.pathname} className={`animate-rise max-w-7xl mx-auto px-4 sm:px-8 py-8 ${landing ? 'landing' : ''}`}>
+    <AppShell app="Partner Portal" brand="G-Shock Vapes" wide={LOGO_WIDE} badge={LOGO_BADGE} panelKey="gshock-partner-panel" pages={pages} path={pathname} Link={Link as never}
+      person={company || user?.email || 'Partner'} role={user?.email || 'Partner'} email={user?.email} onSignOut={() => logout()}>
       <Routes>
         <Route path="/" element={<Catalog />} />
         <Route path="/quick-order" element={<QuickOrder />} />
         <Route path="/orders" element={<MyOrders />} />
+        <Route path="/tutorial" element={<Tutorial />} />
       </Routes>
-    </main>
-    </>
+    </AppShell>
   );
 }
 
@@ -104,10 +72,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen">
-        <Nav />
-        <Pages />
-      </div>
+      <Shell company={company.name} />
       <Toaster />
     </BrowserRouter>
   );

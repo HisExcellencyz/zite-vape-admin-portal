@@ -1,5 +1,6 @@
 import { useMemo, useState, ReactNode } from 'react';
 import { SearchInput, matchesQuery } from '@project/components/search';
+import { useComp } from '@project/components/app-shell';
 import HeaderTools from './HeaderTools';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Button } from '@project/components/ui/button';
@@ -23,7 +24,7 @@ export function ViewToggle({ view, onChange }: { view: 'list' | 'grid'; onChange
 }
 
 export function useView(key: string) {
-  const [view, setView] = useState<'list' | 'grid'>(() => (localStorage.getItem(`view-${key}`) as 'list' | 'grid') || 'list');
+  const [view, setView] = useState<'list' | 'grid'>(() => (localStorage.getItem(`view-${key}`) as 'list' | 'grid') || (window.matchMedia('(max-width: 639px)').matches ? 'grid' : 'list'));
   return [view, (v: 'list' | 'grid') => { setView(v); localStorage.setItem(`view-${key}`, v); }] as const;
 }
 
@@ -36,7 +37,9 @@ export default function SimpleTable<T extends { id: string }>({ rows, cols, load
   const [page, setPage] = useState(0);
   const [del, setDel] = useState<T | null>(null);
   const [storedView, setView] = useView(viewKey);
-  const view = noViewToggle ? 'list' : storedView;
+  // Without the list / grid button, phones show cards and computers the table.
+  const comp = useComp();
+  const view = noViewToggle ? (comp ? 'list' : 'grid') : storedView;
 
   const filtered = useMemo(() => {
     // Every word must match one of the searchable columns; phone numbers match in any format.
@@ -53,20 +56,20 @@ export default function SimpleTable<T extends { id: string }>({ rows, cols, load
   const cell = (r: T, c: Col<T>) => (c.render ? c.render(r) : String(r[c.key] ?? ''));
   const actions = (r: T) => (
     <>
-      {onEdit && <Button size="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); onEdit(r); }}><Pencil className="h-4 w-4" /></Button>}
-      {onDelete && <Button size="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); setDel(r); }}><Trash2 className="h-4 w-4" /></Button>}
+      {onEdit && <Button size="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); onEdit(r); }} aria-label="Edit" title="Edit"><Pencil className="h-4 w-4" /></Button>}
+      {onDelete && <Button size="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); setDel(r); }} aria-label="Delete" title="Delete"><Trash2 className="h-4 w-4" /></Button>}
     </>
   );
 
   return (
     <div>
       <HeaderTools>
-        <div className="flex items-center gap-3 w-full">
-          <SearchInput className="max-w-sm" placeholder="Search…" value={q} onChange={(v) => { setQ(v); setPage(0); }} />
-          <div className="ml-auto flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full">
+          <SearchInput className="w-auto min-w-[10rem] flex-1 sm:max-w-sm" placeholder="Search…" value={q} onChange={(v) => { setQ(v); setPage(0); }} />
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
             {tools}
             <Select value={sort ? `${String(sort.key)}:${sort.dir}` : 'none'} onValueChange={(v) => { if (v === 'none') return setSort(null); const [k, d] = v.split(':'); setSort({ key: k as keyof T, dir: Number(d) as 1 | -1 }); }}>
-              <SelectTrigger className="h-9 w-44"><ArrowUpDown className="h-3.5 w-3.5 mr-1 shrink-0" /><SelectValue placeholder="Sort" /></SelectTrigger>
+              <SelectTrigger className="h-9 w-40"><ArrowUpDown className="h-3.5 w-3.5 mr-1 shrink-0" /><SelectValue placeholder="Sort" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="none">Default order</SelectItem>
                 {cols.flatMap((c) => [
@@ -80,9 +83,9 @@ export default function SimpleTable<T extends { id: string }>({ rows, cols, load
         </div>
       </HeaderTools>
       {view === 'list' ? (
-        <div className="bg-card border border-border rounded-lg overflow-auto max-h-[70vh]">
+        <div className="bg-card border border-border rounded-xl overflow-auto max-h-[70vh]">
           <table className="w-full text-sm">
-            <thead className="text-xs text-muted-foreground border-b border-border sticky top-0 z-10 bg-card shadow-[0_1px_0_hsl(var(--border))]">
+            <thead className="sticky top-0 z-10">
               <tr>
                 {cols.map((c) => (
                   <th key={c.key} className="text-left p-3 whitespace-nowrap">
@@ -128,7 +131,7 @@ export default function SimpleTable<T extends { id: string }>({ rows, cols, load
           {!loading && filtered.length === 0 && <div className="col-span-full p-8 text-center text-muted-foreground bg-card border border-border rounded-lg">Nothing found.</div>}
         </div>
       )}
-      <div className="flex justify-end items-center gap-2 mt-3 text-sm text-muted-foreground">
+      <div className="flex flex-wrap justify-end items-center gap-2 mt-3 text-sm text-muted-foreground">
         <span>{filtered.length} records · Page {page + 1} of {pages}</span>
         <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>Prev</Button>
         <Button size="sm" variant="outline" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>Next</Button>
