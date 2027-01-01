@@ -12,8 +12,7 @@
 //     operators: contains, not, in, notIn, lt, lte, gt, gte
 //       `not: null` means "is set". An empty `in: []` matches nothing; an
 //       empty `notIn: []` applies no filter.
-//     sort is currently IGNORED here — it is stripped before the request.
-//       (it does work on zite.auth.findAllUsers). Order in SQL instead.
+//     sort: [{ field: "fieldName", direction: "asc" | "desc" }]
 //     limit defaults to 500, max 2000; offset is a row count (a number)
 //     a filter value of `undefined` is REJECTED (it would query unfiltered
 //       and match an arbitrary record). Check the value first.
@@ -276,6 +275,58 @@ export type ProductCategoriesRecordInput = {
   description: string | null;
 };
 
+/** A record in the "Suppliers" table, as it is read back. */
+export type SuppliersRecordType = {
+  id: string;
+  /** Primary field. "Supplier Name" */
+  supplierName?: string;
+  phone?: string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Suppliers" table. */
+export type SuppliersRecordInput = {
+  supplierName: string | null;
+  phone: string | null;
+  notes: string | null;
+};
+
+/** A record in the "Supplier Purchases" table, as it is read back. */
+export type SupplierPurchasesRecordType = {
+  id: string;
+  /** Primary field. Read-only. "Purchase Number" */
+  purchaseNumber?: number;
+  /** "Purchase Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  purchaseDate?: string;
+  supplierId?: string;
+  supplierName?: string;
+  itemsJson?: string;
+  /** "Goods Total". Value is a raw number; display as currency with symbol "KES", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  goodsTotal?: number;
+  /** "Courier Fee". Value is a raw number; display as currency with symbol "KES", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  courierFee?: number;
+  /** "Bill Amount". Value is a raw number; display as currency with symbol "KES", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  billAmount?: number;
+  /** "Amount Paid". Value is a raw number; display as currency with symbol "KES", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  amountPaid?: number;
+  paymentsJson?: string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Supplier Purchases" table. */
+export type SupplierPurchasesRecordInput = {
+  purchaseDate: string | Date | null;
+  supplierId: string | null;
+  supplierName: string | null;
+  itemsJson: string | null;
+  goodsTotal: string | number | null;
+  courierFee: string | number | null;
+  billAmount: string | number | null;
+  amountPaid: string | number | null;
+  paymentsJson: string | null;
+  notes: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -293,6 +344,8 @@ export const zite = {
   payments: createTableClient<PaymentsRecordType, PaymentsRecordInput>('Payments'), // "Payments"
   expenses: createTableClient<ExpensesRecordType, ExpensesRecordInput>('Expenses'), // "Expenses"
   productCategories: createTableClient<ProductCategoriesRecordType, ProductCategoriesRecordInput>('ProductCategories'), // "Product Categories"
+  suppliers: createTableClient<SuppliersRecordType, SuppliersRecordInput>('Suppliers'), // "Suppliers"
+  supplierPurchases: createTableClient<SupplierPurchasesRecordType, SupplierPurchasesRecordInput>('SupplierPurchases'), // "Supplier Purchases"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

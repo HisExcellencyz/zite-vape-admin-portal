@@ -714,6 +714,166 @@
           }
         }
       ]
+    },
+    {
+      "id": "tgzfVXBEiHp",
+      "sdkName": "suppliers",
+      "name": "Suppliers",
+      "primaryFieldId": "fwTEjJbQhAW",
+      "fields": [
+        {
+          "id": "fwTEjJbQhAW",
+          "sdkName": "supplierName",
+          "definition": {
+            "name": "Supplier Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgHxVBaKwMx",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhGQMMZ1AQ7",
+          "sdkName": "notes",
+          "definition": {
+            "name": "Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4SfHGGBFnp",
+      "sdkName": "supplierPurchases",
+      "name": "Supplier Purchases",
+      "primaryFieldId": "f1fPYtSjEgk",
+      "fields": [
+        {
+          "id": "f1fPYtSjEgk",
+          "sdkName": "purchaseNumber",
+          "definition": {
+            "name": "Purchase Number",
+            "type": "autonumber",
+            "template": {}
+          }
+        },
+        {
+          "id": "fxfMsvyKUnH",
+          "sdkName": "purchaseDate",
+          "definition": {
+            "name": "Purchase Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f72RGkTikwd",
+          "sdkName": "supplierId",
+          "definition": {
+            "name": "Supplier Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpkkjz9J9Hg",
+          "sdkName": "supplierName",
+          "definition": {
+            "name": "Supplier Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwrCusrhM5L",
+          "sdkName": "itemsJson",
+          "definition": {
+            "name": "Items Json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1ZHAnLa8jw",
+          "sdkName": "goodsTotal",
+          "definition": {
+            "name": "Goods Total",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "KES"
+            }
+          }
+        },
+        {
+          "id": "f8YfpoKLhkV",
+          "sdkName": "courierFee",
+          "definition": {
+            "name": "Courier Fee",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "KES"
+            }
+          }
+        },
+        {
+          "id": "fm6Wg95y3cD",
+          "sdkName": "billAmount",
+          "definition": {
+            "name": "Bill Amount",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "KES"
+            }
+          }
+        },
+        {
+          "id": "fmbV8wD2Dp7",
+          "sdkName": "amountPaid",
+          "definition": {
+            "name": "Amount Paid",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "KES"
+            }
+          }
+        },
+        {
+          "id": "f4aLdXVTpJu",
+          "sdkName": "paymentsJson",
+          "definition": {
+            "name": "Payments Json",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f42ePvRib1K",
+          "sdkName": "notes",
+          "definition": {
+            "name": "Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }
