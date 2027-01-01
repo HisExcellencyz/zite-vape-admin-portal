@@ -117,12 +117,12 @@
   }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   Aurora UI — shared design layer for Uptown Drinks POS and the
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Aurora UI â€” shared design layer for Uptown Drinks POS and the
    G-Shock Vapes Portal. Brand colours come from each app's tokens;
    everything below only uses those tokens, so the apps look alike
    while keeping their own palette.
-   ═══════════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 @layer base {
   :root {
@@ -188,15 +188,12 @@
 
 /* Landing screens: brand artwork backdrop + frosted content */
 @layer components {
-  @keyframes landing-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
-  .landing-img { opacity: 0.25; animation: landing-zoom 18s cubic-bezier(.2,.8,.2,1) both; }
   .landing .bg-card, .landing .stat-tile, .landing .bg-muted {
     background-color: hsl(var(--card) / 0.88) !important;
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
   .landing .bg-card { box-shadow: 0 18px 40px -22px hsl(var(--foreground) / 0.45); }
-  @media (prefers-reduced-motion: reduce) { .landing-img { animation: none; } }
 }
 
 /* Solid surfaces (2026-11-02): frozen headers, menu bars, tiles, cards, windows and menus are fully

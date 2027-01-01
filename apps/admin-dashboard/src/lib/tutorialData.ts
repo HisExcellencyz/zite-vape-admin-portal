@@ -2,7 +2,7 @@
 // The pictures use sample data. Files are in the "tutorial" folder of the GitHub code repository.
 import type { Step } from '@project/components/app-shell/TutorialPlayer';
 
-export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@ed11bbb0848c64a33ccc9093828247420fa90f4b/tutorial/admin/';
+export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@3c83f6a674d3aa212f1c52754aad4db1dbb5ebac/tutorial/admin/';
 export const STEPS: Step[] = [
  {
   "id": "welcome",
@@ -14,30 +14,30 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Welcome to G-Shock Admin. This short tutorial shows how to run orders, payments, products, customers and suppliers.",
-     "img": "web-4e1b51c36e.webp"
+     "img": "web-1203298877.webp"
     },
     {
      "at": 8.42,
      "say": "This panel on the left is the menu, in short groups. Click a name to open that page.",
-     "img": "web-4e1b51c36e.webp",
+     "img": "web-831f6eba69.webp",
      "spot": [ 0.55, 17.45, 20.78, 65.05]
     },
     {
      "at": 14.36,
      "say": "Click this button, at the bottom of the panel, to see icons only. This gives you more space, and the logo becomes the small one.",
-     "img": "web-7afbf903b2.webp",
+     "img": "web-831f6eba69.webp",
      "spot": [ 16.41, 90.26, 3.28, 5.53]
     },
     {
      "at": 22.61,
      "say": "Click the same button again to bring back the names.",
-     "img": "web-d8903a325c.webp",
+     "img": "web-4aa65e6d6c.webp",
      "spot": [ 1.95, 90.79, 3.28, 5.53]
     },
     {
      "at": 26.01,
      "say": "Some pages have tabs at the top. Finances, for example, has Income and Expenses. The top stays in place while you scroll.",
-     "img": "web-db7ba2f372.webp",
+     "img": "web-5453ed1561.webp",
      "spot": [ 44.09, 0.74, 13.83, 7.11]
     }
    ]

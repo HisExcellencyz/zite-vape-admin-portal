@@ -16,7 +16,7 @@ import Suppliers from './pages/Suppliers';
 import Tutorial from './pages/Tutorial';
 import { useArchive } from './components/ArchiveButton';
 import { PAGES } from './lib/pages';
-import { LOGO_BADGE, LOGO_WIDE } from './lib/brand';
+import { LANDING_BG, LOGO_BADGE, LOGO_WIDE } from './lib/brand';
 
 function Shell() {
   const { pathname } = useLocation();
@@ -46,7 +46,14 @@ function Shell() {
 export default function App() {
   const { user, isLoading } = useAuth();
   if (isLoading || !user)
-    return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>;
+    return (
+      <div className="relative flex min-h-dvh items-end justify-center overflow-hidden pb-[12vh]">
+        {/* The cover picture's logo is at the top centre, so that part always shows, on phones too. */}
+        <img src={LANDING_BG} alt="G-Shock Vapes" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+        <p className="relative flex items-center gap-3 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black shadow-xl"><Loader2 className="h-5 w-5 animate-spin" />Loading...</p>
+      </div>
+    );
   return (
     <BrowserRouter>
       <Shell />

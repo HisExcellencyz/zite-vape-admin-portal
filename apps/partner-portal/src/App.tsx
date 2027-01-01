@@ -15,8 +15,6 @@ import { useCart } from './lib/cart';
 import { LANDING_BG, LOGO_BADGE, LOGO_WIDE } from './lib/brand';
 import LandingBackdrop from './components/LandingBackdrop';
 
-const Brand = () => <span className="inline-flex rounded-2xl bg-black px-4 py-2 shadow-md"><img src={LOGO_WIDE} alt="G-Shock Vapes" className="h-16 object-contain" /></span>;
-
 function Shell({ company }: { company: string }) {
   const { pathname } = useLocation();
   const { user } = useAuth();
@@ -53,18 +51,16 @@ export default function App() {
 
   if (isLoading || !user || company === undefined)
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-6">
-        <LandingBackdrop src={LANDING_BG} position="18% center" />
-        <Brand />
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      <div className="flex min-h-dvh items-end justify-center pb-[12vh]">
+        <LandingBackdrop src={LANDING_BG} />
+        <p className="flex items-center gap-3 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black shadow-xl"><Loader2 className="h-5 w-5 animate-spin" />Loading...</p>
       </div>
     );
 
   if (!company)
     return (
-      <div className="landing min-h-screen px-4 py-10">
-        <LandingBackdrop src={LANDING_BG} position="18% center" />
-        <div className="mb-6 flex justify-center"><Brand /></div>
+      <div className="min-h-screen px-4 pb-10 pt-[35vh]">
+        <LandingBackdrop src={LANDING_BG} />
         <CompanySetup email={user.email} onDone={loadCompany} />
         <Toaster />
       </div>
