@@ -3,6 +3,7 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { getDirectory, GetDirectoryOutputType } from 'zitejs/api';
 import { MapPin } from 'lucide-react';
 import { money } from '../lib/util';
+import ExportMenu, { saveSheets } from '@project/components/export';
 import { PageHeader } from '@project/components/app-shell';
 
 type C = GetDirectoryOutputType['customers'][0];
@@ -55,7 +56,9 @@ export default function CustomerMap() {
 
   return (
     <div>
-      <PageHeader subtitle="Each customer's saved pin, or their shipping address if there is no pin" />
+      <PageHeader subtitle={<span className="block max-w-[13.5rem] sm:max-w-none">Each customer's saved pin, or their shipping address if there is no pin</span>}>
+        <ExportMenu disabled={!located.length} onExport={(f) => saveSheets('addresses', [{ name: 'Addresses', rows: located.map(({ c, ok }) => ({ Customer: c.company, Address: c.address, Latitude: c.lat, Longitude: c.lng, 'On the map': ok ? 'Yes' : 'No', Balance: c.balance })) }], f)} />
+      </PageHeader>
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-4">
         <div className="relative h-[55dvh] min-h-[300px] lg:h-[calc(100dvh-10rem)] rounded-xl overflow-hidden border border-border">
           <div ref={mapRef} className="w-full h-full" />

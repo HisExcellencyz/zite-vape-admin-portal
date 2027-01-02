@@ -2,7 +2,7 @@
 // The pictures use sample data. Files are in the "tutorial" folder of the GitHub code repository.
 import type { Step } from '@project/components/app-shell/TutorialPlayer';
 
-export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@7a21c4c81f32714e05c8c99a4b01ccac52fa37e3/tutorial/partner/';
+export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@b5fdec37449c85b59b7099a373f16e150ba63d87/tutorial/partner/';
 export const STEPS: Step[] = [
  {
   "id": "welcome",
@@ -14,18 +14,18 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Welcome to the G-Shock Vapes Partner Portal. This short tutorial shows how to order, and how to follow your orders.",
-     "img": "web-8a3bea54fa.webp"
+     "img": "web-357cf32bc0.webp"
     },
     {
      "at": 7.88,
      "say": "This panel on the left is the menu. Click a name to open that page.",
-     "img": "web-8a3bea54fa.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 0.55, 17.45, 20.78, 71.37]
     },
     {
      "at": 12.64,
      "say": "Click this button, at the bottom of the panel, to see icons only. Click it again to bring back the names.",
-     "img": "web-8a3bea54fa.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 16.41, 90.26, 3.28, 5.53]
     }
    ]
@@ -37,18 +37,18 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Welcome to the G-Shock Vapes Partner Portal. This short tutorial shows how to order, and how to follow your orders.",
-     "img": "phone-761afcdfbf.webp"
+     "img": "phone-1c5788091a.webp"
     },
     {
      "at": 7.88,
      "say": "The main pages are at the bottom of the screen. Tap an icon to open its page.",
-     "img": "phone-761afcdfbf.webp",
+     "img": "phone-1c5788091a.webp",
      "spot": [ 0.51, 91.03, 98.97, 8.72]
     },
     {
      "at": 13.22,
      "say": "Tap More for the Tutorial, and to sign out.",
-     "img": "phone-761afcdfbf.webp",
+     "img": "phone-1c5788091a.webp",
      "spot": [ 73.46, 91.67, 25.77, 8.08]
     }
    ]
@@ -58,62 +58,74 @@ export const STEPS: Step[] = [
   "id": "catalog",
   "title": "The catalog",
   "web": {
-   "audio": "web-catalog-d83438ba.mp3",
-   "seconds": 18.16,
+   "audio": "web-catalog-6e971a52.mp3",
+   "seconds": 22.99,
    "beats": [
     {
      "at": 0.25,
      "say": "The Catalog shows every product, with your price, and the recommended retail price.",
-     "img": "web-2e82736e6a.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 37.67, 23.87, 15.09, 42.59]
     },
     {
      "at": 5.78,
      "say": "Search by name, or click a category to see only those products.",
-     "img": "web-2e82736e6a.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 22.42, 9.18, 35.78, 11.45]
     },
     {
      "at": 10.16,
      "say": "Click Add to order on what you want. Click again to add one more.",
-     "img": "web-c1c2261a3d.webp",
+     "img": "web-ff6e2ecae4.webp",
      "spot": [ 38.37, 59.22, 13.69, 6.05]
     },
     {
      "at": 14.44,
      "say": "This number shows how many different products are in your order.",
-     "img": "web-c1c2261a3d.webp",
+     "img": "web-ff6e2ecae4.webp",
      "spot": [ 1.48, 24.56, 18.91, 5.4]
+    },
+    {
+     "at": 18.16,
+     "say": "To keep the price list, click Export, and choose Excel or CSV.",
+     "img": "web-2efec87802.webp",
+     "spot": [ 87.73, 6.39, 10.78, 11.05]
     }
    ]
   },
   "phone": {
-   "audio": "phone-catalog-0dd39a15.mp3",
-   "seconds": 18.05,
+   "audio": "phone-catalog-86f56bf1.mp3",
+   "seconds": 22.89,
    "beats": [
     {
      "at": 0.25,
      "say": "The Catalog shows every product, with your price, and the recommended retail price.",
-     "img": "phone-761afcdfbf.webp",
-     "spot": [ 50.26, 26.92, 47.95, 40.71]
+     "img": "phone-1c5788091a.webp",
+     "spot": [ 50.26, 28.97, 47.95, 40.71]
     },
     {
      "at": 5.78,
      "say": "Search by name, or tap a category to see only those products.",
-     "img": "phone-761afcdfbf.webp",
-     "spot": [ 1.79, 8.21, 76.41, 18.46]
+     "img": "phone-1c5788091a.webp",
+     "spot": [ 1.79, 8.21, 76.41, 20.51]
     },
     {
      "at": 10.15,
      "say": "Tap Add to order on what you want. Tap again to add one more.",
-     "img": "phone-3ec78ce575.webp",
-     "spot": [ 52.56, 60.58, 43.33, 5.9]
+     "img": "phone-f753b4cf10.webp",
+     "spot": [ 52.56, 62.63, 43.33, 5.9]
     },
     {
      "at": 14.34,
      "say": "This number shows how many different products are in your order.",
-     "img": "phone-3ec78ce575.webp",
+     "img": "phone-f753b4cf10.webp",
      "spot": [ 25, 91.67, 25.77, 8.08]
+    },
+    {
+     "at": 18.05,
+     "say": "To keep the price list, tap Export, and choose Excel or CSV.",
+     "img": "phone-9775bb11c8.webp",
+     "spot": [ 62.82, 22.31, 35.38, 10.77]
     }
    ]
   }
@@ -186,19 +198,19 @@ export const STEPS: Step[] = [
   "id": "myorders",
   "title": "Following your orders",
   "web": {
-   "audio": "web-myorders-4472495b.mp3",
-   "seconds": 13.66,
+   "audio": "web-myorders-32c72ae1.mp3",
+   "seconds": 21.43,
    "beats": [
     {
      "at": 0.25,
      "say": "My Orders shows all your orders. The first tile is what you still have to pay.",
-     "img": "web-0d2d9feb49.webp",
+     "img": "web-0c4bd56060.webp",
      "spot": [ 22.42, 9.05, 76.09, 9.16]
     },
     {
      "at": 5.36,
      "say": "Click an order to open it.",
-     "img": "web-7ed7f04b72.webp",
+     "img": "web-b04e6e008f.webp",
      "spot": [ 22.5, 40.14, 75.94, 8.03]
     },
     {
@@ -212,24 +224,30 @@ export const STEPS: Step[] = [
      "say": "Download the invoice here, or print it.",
      "img": "web-37f3c90684.webp",
      "spot": [ 61.56, 50.79, 36.95, 6.05]
+    },
+    {
+     "at": 13.66,
+     "say": "To keep a copy of your orders, click Export. The Excel file also lists the products in each order, and your payments.",
+     "img": "web-bea08c7198.webp",
+     "spot": [ 87.73, 6.39, 10.78, 11.05]
     }
    ]
   },
   "phone": {
-   "audio": "phone-myorders-5c0623bd.mp3",
-   "seconds": 13.69,
+   "audio": "phone-myorders-75b33b40.mp3",
+   "seconds": 21.33,
    "beats": [
     {
      "at": 0.25,
      "say": "My Orders shows all your orders. The first tile is what you still have to pay.",
-     "img": "phone-62244eee18.webp",
-     "spot": [ 1.79, 18.97, 96.41, 18.45]
+     "img": "phone-e6b032764a.webp",
+     "spot": [ 1.79, 23.08, 96.41, 18.45]
     },
     {
      "at": 5.36,
      "say": "Tap an order to open it.",
-     "img": "phone-62244eee18.webp",
-     "spot": [ 1.79, 51.53, 96.41, 13.59]
+     "img": "phone-e6b032764a.webp",
+     "spot": [ 1.79, 55.63, 96.41, 13.59]
     },
     {
      "at": 7.45,
@@ -242,6 +260,12 @@ export const STEPS: Step[] = [
      "say": "Download the invoice here, or print it.",
      "img": "phone-974c1c0c79.webp",
      "spot": [ 5.13, 54.62, 90, 5.9]
+    },
+    {
+     "at": 13.69,
+     "say": "To keep a copy of your orders, tap Export. The Excel file also lists the products in each order, and your payments.",
+     "img": "phone-3e8e57359a.webp",
+     "spot": [ 62.82, 22.05, 35.38, 10.77]
     }
    ]
   }
@@ -256,13 +280,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Click the moon for a dark screen, and the sun for a light one.",
-     "img": "web-2e82736e6a.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 13.59, 90.26, 3.28, 5.53]
     },
     {
      "at": 4.18,
      "say": "That is all. You can come back at any time: Tutorial is the last option in the menu. Happy ordering!",
-     "img": "web-2e82736e6a.webp",
+     "img": "web-0d42a08d7e.webp",
      "spot": [ 1.48, 40.67, 18.91, 5.4]
     }
    ]
@@ -274,13 +298,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Tap the moon for a dark screen, and the sun for a light one.",
-     "img": "phone-761afcdfbf.webp",
+     "img": "phone-1c5788091a.webp",
      "spot": [ 85.38, 0.64, 12.82, 6.41]
     },
     {
      "at": 4.19,
      "say": "That is all. You can come back at any time: tap More, then Tutorial, the last option. Happy ordering!",
-     "img": "phone-83d5cd5638.webp",
+     "img": "phone-3f6aa33b18.webp",
      "spot": [ 35.13, 86.79, 29.74, 10.77]
     }
    ]

@@ -7,6 +7,7 @@ import { Bar, BarChart, LabelList, Legend, Line, ComposedChart, ResponsiveContai
 import { ArrowUpDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { money } from '../lib/util';
+import ExportMenu, { saveSheets, type Fmt } from '@project/components/export';
 
 const tip = { contentStyle: { background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 8, fontSize: 12 }, cursor: { fill: 'hsl(var(--primary) / 0.08)' }, formatter: (v: unknown) => money(Number(v)) };
 const monthName = (m: string) => new Date(m + '-01T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
@@ -57,9 +58,15 @@ export default function Dashboard() {
 
   const t = data?.totals;
   const monthly = useMemo(() => (data?.monthly ?? []).map((m) => ({ ...m, name: monthName(m.month) })), [data]);
+  const doExport = (fmt: Fmt) => data && t && saveSheets('dashboard', [
+    { name: 'Month by month', rows: data.monthly.map((m, i) => { const was = i ? data.monthly[i - 1].netProfit : 0; return { ...Object.fromEntries(COLS.map((c) => [c.label, m[c.key]])), 'Net profit change %': was ? Math.round(((m.netProfit - was) / Math.abs(was)) * 1000) / 10 : null }; }) },
+    { name: 'Totals', rows: [['From', toDay(range.from)], ['To', toDay(range.to)], ['Orders', t.orders], ['Sales', t.revenue], ['Cost of goods', t.cogs], ['Gross profit', t.grossProfit], ['Expenses', t.expenses], ['Net profit', t.netProfit], ['Collected', t.collected], ['Not yet collected', Math.max(0, t.revenue - t.collected)]].map(([Figure, Value]) => ({ Figure, Value })) },
+    { name: 'Top products', rows: data.topProducts.map((p) => ({ Product: p.name, Quantity: p.qty, Sales: p.revenue, Profit: p.profit })) },
+    { name: 'Expenses by category', rows: data.expenseByCategory.map((e) => ({ Category: e.category, Amount: e.amount })) },
+  ], fmt);
   return (
     <div>
-      <PageHeader subtitle="Sales, costs and profit for the dates you choose" />
+      <PageHeader subtitle="Sales, costs and profit for the dates you choose"><ExportMenu disabled={!data?.monthly.length} onExport={doExport} /></PageHeader>
       <PageTools><DateRange value={range} onChange={setRange} /></PageTools>
       <StatRow>
         {t ? (<>

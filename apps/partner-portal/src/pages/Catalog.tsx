@@ -8,6 +8,7 @@ import { Package, Plus, Check, LayoutGrid, List } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart, money } from '../lib/cart';
 import { PageHeader, PageTools, PhoneFreeze } from '@project/components/app-shell';
+import ExportMenu, { saveSheets } from '@project/components/export';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
 
 type Product = GetCatalogOutputType['products'][0];
@@ -99,7 +100,10 @@ export default function Catalog() {
 
   return (
     <div>
-      <PageHeader subtitle={data ? `Welcome, ${data.companyName}. Add products here, then finish in Quick Order.` : 'Loading your catalog'} />
+      <PageHeader subtitle={<span className="block max-w-[13.5rem] sm:max-w-none">{data ? `Welcome, ${data.companyName}. Add products here, then finish in Quick Order.` : 'Loading your catalog'}</span>}>
+        {/* The price list: what the search and the category show. */}
+        <ExportMenu disabled={!filtered.length} onExport={(f) => saveSheets('g-shock-price-list', [{ name: 'Price list', rows: filtered.map((p) => ({ SKU: p.sku, Product: p.name, Category: p.category, 'Your Price': p.price, RRP: p.rrp, 'In Stock': p.orderable ? p.stock : 0 })) }], f)} />
+      </PageHeader>
       <PageTools>
         <PhoneFreeze kind="search"><SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} /></PhoneFreeze>
         <PhoneFreeze kind="view"><div className="flex rounded-md border border-border p-0.5 shrink-0">

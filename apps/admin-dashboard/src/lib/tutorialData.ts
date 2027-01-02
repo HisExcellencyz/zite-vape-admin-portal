@@ -2,7 +2,7 @@
 // The pictures use sample data. Files are in the "tutorial" folder of the GitHub code repository.
 import type { Step } from '@project/components/app-shell/TutorialPlayer';
 
-export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@7a21c4c81f32714e05c8c99a4b01ccac52fa37e3/tutorial/admin/';
+export const TUTORIAL_MEDIA = 'https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@b5fdec37449c85b59b7099a373f16e150ba63d87/tutorial/admin/';
 export const STEPS: Step[] = [
  {
   "id": "welcome",
@@ -14,30 +14,30 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Welcome to G-Shock Admin. This short tutorial shows how to run orders, payments, products, customers and suppliers.",
-     "img": "web-bd44d9a54f.webp"
+     "img": "web-f2db2e4f5d.webp"
     },
     {
      "at": 8.42,
      "say": "This panel on the left is the menu, in short groups. Click a name to open that page.",
-     "img": "web-d200e8cd98.webp",
+     "img": "web-3737ac64ce.webp",
      "spot": [ 0.55, 17.45, 20.78, 65.05]
     },
     {
      "at": 14.36,
      "say": "Click this button, at the bottom of the panel, to see icons only. This gives you more space, and the logo becomes the small one.",
-     "img": "web-d200e8cd98.webp",
+     "img": "web-3737ac64ce.webp",
      "spot": [ 16.41, 90.26, 3.28, 5.53]
     },
     {
      "at": 22.61,
      "say": "Click the same button again to bring back the names.",
-     "img": "web-7c69458212.webp",
+     "img": "web-1e3b1a4aa4.webp",
      "spot": [ 1.95, 90.79, 3.28, 5.53]
     },
     {
      "at": 26.01,
      "say": "Some pages have tabs at the top. Finances, for example, has Income and Expenses. The top stays in place while you scroll, and so do the number tiles.",
-     "img": "web-95b8c19a98.webp",
+     "img": "web-0a74ea5863.webp",
      "spot": [ 44.09, 0.6, 13.83, 7.11]
     }
    ]
@@ -49,24 +49,24 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Welcome to G-Shock Admin. This short tutorial shows how to run orders, payments, products, customers and suppliers.",
-     "img": "phone-d8fcd92879.webp"
+     "img": "phone-5ae9bc4833.webp"
     },
     {
      "at": 8.42,
      "say": "The main pages are at the bottom of the screen. Tap an icon to open its page.",
-     "img": "phone-d8fcd92879.webp",
+     "img": "phone-5ae9bc4833.webp",
      "spot": [ 0.51, 91.03, 98.97, 8.72]
     },
     {
      "at": 13.75,
      "say": "Tap More to find the rest, such as Customers.",
-     "img": "phone-d8fcd92879.webp",
+     "img": "phone-5ae9bc4833.webp",
      "spot": [ 78.31, 91.67, 20.92, 8.08]
     },
     {
      "at": 16.97,
      "say": "Tap any of these to open it. The Tutorial is always the last one.",
-     "img": "phone-cdfce614e8.webp",
+     "img": "phone-f24688f3d4.webp",
      "spot": [ 0.51, 52.31, 98.97, 47.44]
     },
     {
@@ -88,26 +88,26 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "The Dashboard shows how the business is doing. The first tile is your net profit: sales, minus what the goods cost you, minus expenses.",
-     "img": "web-bed651e680.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 22.42, 15.05, 38.06, 9.16]
     },
     {
      "at": 9.62,
      "say": "Choose the two dates at the top to look at another period.",
-     "img": "web-bed651e680.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 22.5, 9.18, 24.7, 5.79]
     },
     {
      "at": 13.27,
      "say": "The chart compares sales, costs and expenses for each month. The green line is your net profit.",
-     "img": "web-bed651e680.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 22.42, 36.55, 50.57, 63.19]
     },
     {
      "at": 19.82,
      "say": "Further down, the same figures are in a table, month by month. Click a heading to sort it.",
-     "img": "web-3b22f1cc99.webp",
-     "spot": [ 22.5, 63.89, 75.94, 35.85]
+     "img": "web-89da766ba0.webp",
+     "spot": [ 22.5, 57.96, 75.94, 41.77]
     }
    ]
   },
@@ -118,25 +118,25 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "The Dashboard shows how the business is doing. The first tile is your net profit: sales, minus what the goods cost you, minus expenses.",
-     "img": "phone-d8fcd92879.webp",
-     "spot": [ 1.79, 18.97, 96.41, 9.35]
+     "img": "phone-5ae9bc4833.webp",
+     "spot": [ 1.79, 23.08, 96.41, 9.35]
     },
     {
      "at": 9.62,
      "say": "Choose the two dates at the top to look at another period.",
-     "img": "phone-d8fcd92879.webp",
+     "img": "phone-5ae9bc4833.webp",
      "spot": [ 2.05, 8.21, 71, 5.64]
     },
     {
      "at": 13.27,
      "say": "The chart compares sales, costs and expenses for each month. The green line is your net profit.",
-     "img": "phone-d8fcd92879.webp",
-     "spot": [ 1.79, 56.39, 96.41, 43.35]
+     "img": "phone-5ae9bc4833.webp",
+     "spot": [ 1.79, 60.5, 96.41, 39.25]
     },
     {
      "at": 19.82,
      "say": "Further down, the same figures are in a table, month by month. Tap a heading to sort it.",
-     "img": "phone-0ed281ec3d.webp",
+     "img": "phone-8a8e6224df.webp",
      "spot": [ 2.05, 49.13, 97.44, 41.54]
     }
    ]
@@ -402,8 +402,8 @@ export const STEPS: Step[] = [
   "id": "products",
   "title": "Products and stock",
   "web": {
-   "audio": "web-products-0dbeca11.mp3",
-   "seconds": 32.23,
+   "audio": "web-products-2a1388e4.mp3",
+   "seconds": 39.96,
    "beats": [
     {
      "at": 0.25,
@@ -414,32 +414,38 @@ export const STEPS: Step[] = [
     {
      "at": 6.21,
      "say": "To add one, click Add product. Customers see the selling price and the recommended retail price, but never your cost.",
-     "img": "web-5b8e4a8c25.webp",
+     "img": "web-e0a023ff79.webp",
      "spot": [ 29.61, 5.13, 40.78, 89.74]
     },
     {
      "at": 14.31,
      "say": "This tile counts the products that have run out. Customers still see them, but cannot order them until you add stock.",
-     "img": "web-7dd44c6d57.webp",
+     "img": "web-0dba20beaf.webp",
      "spot": [ 73.13, 9.05, 25.39, 9.16]
     },
     {
      "at": 21.78,
      "say": "Categories group your products, in as many levels as you need.",
-     "img": "web-9f3e0ed2ce.webp",
+     "img": "web-6031f894b9.webp",
      "spot": [ 29.61, 10.79, 40.78, 78.42]
     },
     {
      "at": 25.9,
-     "say": "To add many products at once, click Import. Download the template, fill it in, and upload it.",
+     "say": "To add many products at once, click Import. Download the Excel template, fill it in, then upload it.",
      "img": "web-0dba20beaf.webp",
      "spot": [ 67.94, 1.13, 9.37, 6.05]
+    },
+    {
+     "at": 32.79,
+     "say": "Click Export to save the list as an Excel or CSV file. Most pages with a list have this button.",
+     "img": "web-694c7f7643.webp",
+     "spot": [ 75.67, 6.39, 10.78, 11.05]
     }
    ]
   },
   "phone": {
-   "audio": "phone-products-d3096364.mp3",
-   "seconds": 31.92,
+   "audio": "phone-products-797b97ec.mp3",
+   "seconds": 39.74,
    "beats": [
     {
      "at": 0.25,
@@ -467,9 +473,15 @@ export const STEPS: Step[] = [
     },
     {
      "at": 25.79,
-     "say": "To add many products at once, tap Import. Download the template, fill it in, and upload it.",
+     "say": "To add many products at once, tap Import. Download the Excel template, fill it in, then upload it.",
      "img": "phone-66cec668cc.webp",
      "spot": [ 1.79, 18.72, 16.92, 7.44]
+    },
+    {
+     "at": 32.53,
+     "say": "Tap Export to save the list as an Excel or CSV file. Most pages with a list have this button.",
+     "img": "phone-c9892d21ef.webp",
+     "spot": [ 0.51, 25.38, 34.62, 10.77]
     }
    ]
   }
@@ -600,8 +612,8 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Click Addresses, under People, to see your customers on a map.",
-     "img": "web-072274e7f4.webp",
-     "spot": [ 22.42, 10.95, 52.97, 80.26]
+     "img": "web-01c917f87e.webp",
+     "spot": [ 22.42, 16.21, 52.97, 80.26]
     },
     {
      "at": 4.32,
@@ -630,8 +642,8 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Tap More, then Addresses, to see your customers on a map.",
-     "img": "phone-9ba1722169.webp",
-     "spot": [ 1.79, 20, 96.41, 56.28]
+     "img": "phone-bf6a801869.webp",
+     "spot": [ 1.79, 22.05, 96.41, 56.28]
     },
     {
      "at": 4.08,
@@ -664,13 +676,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "To keep a copy of everything, click Archive Now, at the bottom of the menu.",
-     "img": "web-bed651e680.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 1.48, 81.18, 18.91, 6.58]
     },
     {
      "at": 5.25,
      "say": "All your data is copied to your Google Sheet. Nothing is removed from the app.",
-     "img": "web-6cc4207c95.webp",
+     "img": "web-2745078675.webp",
      "spot": [ 29.61, 35, 40.78, 30]
     }
    ]
@@ -682,13 +694,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "To keep a copy of everything, tap More, then Archive Now.",
-     "img": "phone-cdfce614e8.webp",
+     "img": "phone-f24688f3d4.webp",
      "spot": [ 35.13, 75.77, 29.74, 10.77]
     },
     {
      "at": 4.31,
      "say": "All your data is copied to your Google Sheet. Nothing is removed from the app.",
-     "img": "phone-605ef870d4.webp",
+     "img": "phone-58be2d1648.webp",
      "spot": [ 0.51, 30, 98.97, 40]
     }
    ]
@@ -704,13 +716,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Click the moon for a dark screen, and the sun for a light one.",
-     "img": "web-c4ba966aa8.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 13.59, 90.26, 3.28, 5.53]
     },
     {
      "at": 4.18,
      "say": "That is all. You can come back at any time: Tutorial is the last option in the menu.",
-     "img": "web-bed651e680.webp",
+     "img": "web-cd244df03e.webp",
      "spot": [ 1.48, 71.77, 18.91, 5.4]
     }
    ]
@@ -722,13 +734,13 @@ export const STEPS: Step[] = [
     {
      "at": 0.25,
      "say": "Tap the moon for a dark screen, and the sun for a light one.",
-     "img": "phone-d8fcd92879.webp",
+     "img": "phone-5ae9bc4833.webp",
      "spot": [ 85.38, 0.64, 12.82, 6.41]
     },
     {
      "at": 4.19,
      "say": "That is all. You can come back at any time: tap More, then Tutorial, the last option.",
-     "img": "phone-cdfce614e8.webp",
+     "img": "phone-f24688f3d4.webp",
      "spot": [ 4.87, 86.79, 29.74, 10.77]
     }
    ]
