@@ -1,6 +1,6 @@
 import { useMemo, useState, ReactNode } from 'react';
 import { SearchInput, matchesQuery } from '@project/components/search';
-import { useComp } from '@project/components/app-shell';
+import { useComp, PhoneFreeze } from '@project/components/app-shell';
 import HeaderTools from './HeaderTools';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { Button } from '@project/components/ui/button';
@@ -16,10 +16,10 @@ const PAGE = 24;
 
 export function ViewToggle({ view, onChange }: { view: 'list' | 'grid'; onChange: (v: 'list' | 'grid') => void }) {
   return (
-    <div className="flex rounded-md border border-border p-0.5">
+    <PhoneFreeze kind="view"><div className="flex rounded-md border border-border p-0.5">
       <Button size="icon" variant={view === 'list' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => onChange('list')} aria-label="List view"><List className="h-4 w-4" /></Button>
       <Button size="icon" variant={view === 'grid' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => onChange('grid')} aria-label="Grid view"><LayoutGrid className="h-4 w-4" /></Button>
-    </div>
+    </div></PhoneFreeze>
   );
 }
 
@@ -65,7 +65,7 @@ export default function SimpleTable<T extends { id: string }>({ rows, cols, load
     <div>
       <HeaderTools>
         <div className="flex flex-wrap items-center gap-2 w-full">
-          <SearchInput className="w-auto min-w-[10rem] flex-1 sm:max-w-sm" placeholder="Search…" value={q} onChange={(v) => { setQ(v); setPage(0); }} />
+          <PhoneFreeze kind="search"><SearchInput className="w-auto min-w-[10rem] flex-1 sm:max-w-sm" placeholder="Search…" value={q} onChange={(v) => { setQ(v); setPage(0); }} /></PhoneFreeze>
           <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
             {tools}
             <Select value={sort ? `${String(sort.key)}:${sort.dir}` : 'none'} onValueChange={(v) => { if (v === 'none') return setSort(null); const [k, d] = v.split(':'); setSort({ key: k as keyof T, dir: Number(d) as 1 | -1 }); }}>

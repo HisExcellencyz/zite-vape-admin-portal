@@ -7,7 +7,7 @@ import { Skeleton } from '@project/components/ui/skeleton';
 import { Package, Plus, Check, LayoutGrid, List } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart, money } from '../lib/cart';
-import { PageHeader, PageTools } from '@project/components/app-shell';
+import { PageHeader, PageTools, PhoneFreeze } from '@project/components/app-shell';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
 
 type Product = GetCatalogOutputType['products'][0];
@@ -101,11 +101,11 @@ export default function Catalog() {
     <div>
       <PageHeader subtitle={data ? `Welcome, ${data.companyName}. Add products here, then finish in Quick Order.` : 'Loading your catalog'} />
       <PageTools>
-        <SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} />
-        <div className="flex rounded-md border border-border p-0.5 shrink-0">
+        <PhoneFreeze kind="search"><SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} /></PhoneFreeze>
+        <PhoneFreeze kind="view"><div className="flex rounded-md border border-border p-0.5 shrink-0">
           <Button size="icon" variant={view === 'grid' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('grid')} aria-label="Grid view"><LayoutGrid className="h-4 w-4" /></Button>
           <Button size="icon" variant={view === 'list' ? 'default' : 'ghost'} className="h-8 w-8" onClick={() => changeView('list')} aria-label="List view"><List className="h-4 w-4" /></Button>
-        </div>
+        </div></PhoneFreeze>
         <CategoryRibbon categories={categories} selected={cat} onSelect={setCat} />
       </PageTools>
       {/* Tiles are 50% wider than before (up to 5 per row instead of 8) */}

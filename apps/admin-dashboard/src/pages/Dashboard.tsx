@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getDashboard, GetDashboardOutputType } from 'zitejs/api';
 import { Skeleton } from '@project/components/ui/skeleton';
 import DateRange, { Range, toDay } from '@project/components/date-range';
-import { PageHeader, PageTools, Stat, StatSkeletons, compact, kes } from '@project/components/app-shell';
+import { PageHeader, PageTools, StatRow, Stat, StatSkeletons, compact, kes } from '@project/components/app-shell';
 import { Bar, BarChart, LabelList, Legend, Line, ComposedChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ArrowUpDown } from 'lucide-react';
 import { toast } from 'sonner';
@@ -61,7 +61,7 @@ export default function Dashboard() {
     <div>
       <PageHeader subtitle="Sales, costs and profit for the dates you choose" />
       <PageTools><DateRange value={range} onChange={setRange} /></PageTools>
-      <div className="stat-row">
+      <StatRow>
         {t ? (<>
           <Stat wide tone={t.netProfit >= 0 ? 'main' : 'rose'} label={t.netProfit >= 0 ? 'Net profit' : 'Net loss'} value={kes(t.netProfit)} />
           <Stat tone="sky" label={`Sales · ${t.orders} orders`} value={kes(t.revenue)} />
@@ -71,7 +71,7 @@ export default function Dashboard() {
           <Stat tone="gold" label="Collected" value={kes(t.collected)} />
           <Stat tone="lilac" label="Not yet collected" value={kes(Math.max(0, t.revenue - t.collected))} />
         </>) : <StatSkeletons n={7} />}
-      </div>
+      </StatRow>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
         <div className="xl:col-span-2 min-w-0 bg-card border border-border rounded-xl p-4">

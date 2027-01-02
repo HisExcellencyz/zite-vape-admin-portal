@@ -48,9 +48,8 @@ export default function App() {
   if (isLoading || !user)
     return (
       <div className="relative flex min-h-dvh items-end justify-center overflow-hidden pb-[12vh]">
-        {/* The cover picture's logo is at the top centre, so that part always shows, on phones too. */}
-        <img src={LANDING_BG} alt="G-Shock Vapes" className="absolute inset-0 h-full w-full object-cover object-top" />
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/60 to-transparent" />
+        {/* The cover picture at 30%. Its logo is at the top centre, so that part always shows, on phones too. */}
+        <img src={LANDING_BG} alt="G-Shock Vapes" className="absolute inset-0 h-full w-full object-cover object-top opacity-30" />
         <p className="relative flex items-center gap-3 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-black shadow-xl"><Loader2 className="h-5 w-5 animate-spin" />Loading...</p>
       </div>
     );

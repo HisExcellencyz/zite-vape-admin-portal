@@ -11,7 +11,7 @@ import { toast } from 'sonner';
 import { useCart, money, orderCode } from '../lib/cart';
 import { ErrorState } from './Catalog';
 import DocDownload from '@project/components/documents';
-import { PageHeader, PageTools, kes, useComp } from '@project/components/app-shell';
+import { PageHeader, PageTools, kes, useComp, PhoneFreeze } from '@project/components/app-shell';
 import CategoryRibbon, { inCategory } from '@project/components/category-tree';
 
 export default function QuickOrder() {
@@ -73,7 +73,7 @@ export default function QuickOrder() {
     <div className="flex flex-1 flex-col">
       <PageHeader subtitle="Type how many you want of each product, then submit the whole order" />
       <PageTools>
-        <SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} />
+        <PhoneFreeze kind="search"><SearchInput className="w-auto min-w-[12rem] flex-1 lg:max-w-md" placeholder="Search by name, SKU or category…" value={q} onChange={setQ} /></PhoneFreeze>
         <CategoryRibbon categories={categories} selected={cat} onSelect={setCat} />
       </PageTools>
       {comp ? (
@@ -139,7 +139,7 @@ export default function QuickOrder() {
         <div className="order-bar flex flex-wrap items-center justify-end gap-x-4 gap-y-2 border-t border-border bg-background px-3 py-3 shadow-[0_-10px_24px_-18px_rgb(20_10_14/0.5)] lg:px-6">
           <span className="mr-auto text-sm">{lines.length} product{lines.length === 1 ? '' : 's'} · {units.toLocaleString()} units</span>
           <span className="text-lg font-bold">Total {kes(total)}</span>
-          <div className="grid w-full grid-cols-[auto_1fr_1fr] gap-2 sm:flex sm:w-auto">
+          <div className="grid w-full grid-cols-[auto_1fr_1fr] gap-2 max-[359px]:[&_button]:px-2 sm:flex sm:w-auto">
             <DocDownload variant="outline" disabled={units === 0} doc={() => ({
               kind: 'Quote', number: `Q-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`, date: new Date(), customer: { name: data?.companyName ?? '' },
               lines: lines.filter(([, n]) => n > 0).map(([id, n]) => { const p = priceMap.get(id)!; return { sku: p.sku, name: p.name, quantity: n, unitPrice: p.price }; }),

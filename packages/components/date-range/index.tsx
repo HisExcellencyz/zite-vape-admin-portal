@@ -1,3 +1,4 @@
+import { PhoneFreeze } from '../app-shell';
 import { DatePicker } from '../ui/date-picker';
 import { Button } from '../ui/button';
 import { X } from 'lucide-react';
@@ -17,16 +18,16 @@ export function inRange(value: string | null | undefined, r: Range) {
   return (!r.from || v >= day(r.from)) && (!r.to || v <= day(r.to));
 }
 
-/** Start/end date pickers. Results include both selected days. */
+/** Start/end date pickers. Results include both selected days. On phones they stay in view while the page scrolls. */
 export default function DateRange({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+    <PhoneFreeze kind="dates"><div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <div className="w-[8.9rem] sm:w-40"><DatePicker placeholder="Start date" value={value.from} onChange={(from) => onChange({ ...value, from })} /></div>
       <span className="text-xs text-muted-foreground">to</span>
       <div className="w-[8.9rem] sm:w-40"><DatePicker placeholder="End date" value={value.to} onChange={(to) => onChange({ ...value, to })} /></div>
       {(value.from || value.to) && (
         <Button size="icon" variant="ghost" className="h-8 w-7" onClick={() => onChange({})} aria-label="Clear dates"><X className="h-4 w-4" /></Button>
       )}
-    </div>
+    </div></PhoneFreeze>
   );
 }

@@ -85,7 +85,44 @@ body { background-image: radial-gradient(1000px 560px at 105% -12%, hsl(var(--pr
 .tile-lilac { --v1: 276 46% 87%; --v2: 268 42% 81%; }
 .tile-rose { --v1: 6 60% 82%; --v2: 356 54% 76%; }
 
-/* Search, dates and filters: stay under the header while the page scrolls on computers. */
+/* The frozen strip under the header. Computers: the number tiles with their filters. Phones: search, grid / list and dates.
+   Keep this block identical in Sayari, Uptown and the G-Shock apps. */
+.frozen { flex-shrink: 0; background-color: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); }
+.frozen:empty { display: none; }
+.frozen-comp { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.6rem max(1.5rem, calc((100% - 80rem) / 2 * var(--strip-centre, 0) + 1.5rem)); }
+.frozen-comp > * { margin: 0 !important; }
+.frozen-comp .tiles { gap: 0.6rem; }
+.frozen-comp .tiles .stat-tile.stat-tile { padding: 0.5rem 0.9rem; }
+.frozen-comp .tiles .stat-tile.stat-tile .stat-value { margin-top: 0.1rem; }
+.frozen-comp .tiles .stat-tile.stat-tile .stat-value ~ p { margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frozen-comp .tiles .h-28 { height: 4.4rem; }
+/* Narrow or short windows: one row of tiles that slides sideways, so the page keeps its room. */
+@media (max-width: 1199px), (max-height: 620px) {
+  .frozen-comp { gap: 0.4rem; padding-block: 0.4rem; }
+  .frozen-comp .tiles { display: flex !important; overflow-x: auto; scrollbar-width: thin; }
+  .frozen-comp .tiles > * { flex: 1 0 9.5rem; width: auto; }
+}
+@media (max-width: 1023px) { .frozen-comp { padding-inline: 0.75rem; } .frozen-comp .w-80 { width: 13rem; } }
+.frozen-phone { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; }
+.pf-search { order: 1; flex: 1 1 9rem; min-width: 0; }
+.pf-search > * { width: 100%; min-width: 0; max-width: none; margin: 0; }
+.pf-view { order: 2; flex: none; }
+.pf-dates { order: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.pf-dates > * { margin: 0 !important; }
+/* The Dashboard's seven tiles (the first is double): two even rows, or one on very wide screens. */
+@media (min-width: 1024px) and (min-height: 621px) { .frozen-comp .stat-row:has(> :nth-child(7)) { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1700px) { .frozen-comp .stat-row:has(> :nth-child(7)) { grid-template-columns: repeat(8, 1fr); } }
+.pf-dates > .flex { width: 100%; flex-wrap: nowrap; }
+.pf-dates > .flex > div { flex: 0 1 8.9rem; min-width: 0; }
+
+/* The sign-in page (drawn by Zite inside #auth-root): the cover picture behind it at 30%, on phones and computers.
+   LandingBackdrop and the landing screens use the same 30%. */
+#auth-root { position: relative; isolation: isolate; min-height: 100dvh; background-color: hsl(var(--background)); }
+#auth-root::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url('https://cdn.jsdelivr.net/gh/HisExcellencyz/zite-vape-admin-portal@0853b0745db679e01064c4355e8803b2631f6b6e/brand/g-shock-cover.webp') top center / cover no-repeat; opacity: 0.3; }
+#auth-root > .bg-background { background-color: transparent !important; }
+#auth-root .auth-card { background-color: hsl(var(--card)) !important; box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.45); }
+
+/* Search, dates and filters. */
 .page-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
 .page-tools:empty { display: none; }
 
@@ -111,14 +148,12 @@ button:not([role='combobox']), [role='tablist'], [data-tour='tabs'] { --muted-fo
 @media (min-width: 1024px), (min-width: 500px) and (hover: hover) and (pointer: fine) {
   .phone-only { display: none !important; }
   .comp-only { display: flex !important; }
-  .page-tools { position: sticky; top: 0; z-index: 20; margin-inline: -1.5rem; padding: 0.6rem 1.5rem; background-color: hsl(var(--background)); }
   html.zite-badge main { padding-bottom: 3rem; }
   html.zite-badge main:has(.order-bar) { padding-bottom: 0; }
   html.zite-badge .order-bar { padding-right: 12rem; }
 }
 @media (min-width: 500px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
   .comp-row { flex-direction: row; }
-  .page-tools { margin-inline: -0.75rem; padding-inline: 0.75rem; }
 }
 
 @media (max-width: 1023px) { .animate-rise { animation: none; } }

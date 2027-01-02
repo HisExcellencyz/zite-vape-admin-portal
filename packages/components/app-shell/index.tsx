@@ -67,7 +67,7 @@ function usePanel(key: string) {
 const COMP = '(min-width: 1024px), (min-width: 500px) and (hover: hover) and (pointer: fine)';
 const isComp = () => typeof window !== 'undefined' && window.matchMedia(COMP).matches;
 type Slot = HTMLElement | null;
-const Frame = createContext<{ comp: boolean; sub: Slot; actions: Slot }>({ comp: false, sub: null, actions: null });
+const Frame = createContext<{ comp: boolean; sub: Slot; actions: Slot; frozen: Slot }>({ comp: false, sub: null, actions: null, frozen: null });
 
 /** True on a computer, false on a phone or tablet. */
 export function useComp() {
@@ -82,7 +82,21 @@ export function useComp() {
 
 const isTab = (path: string, to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'));
 
-/** A page's short description, buttons and number tiles. On computers the first two sit in the frozen header. */
+/** Stays in view on computers: number tiles with their filters. On phones it sits in the page as usual. */
+export function CompFreeze({ children }: { children: ReactNode }) {
+  const f = useContext(Frame);
+  if (!f.comp) return <>{children}</>;
+  return f.frozen ? createPortal(children, f.frozen) : null;
+}
+
+/** Stays in view on phones: the search box, the grid / list button or the dates. On computers it sits where it is written. */
+export function PhoneFreeze({ kind, children }: { kind: 'search' | 'view' | 'dates'; children: ReactNode }) {
+  const f = useContext(Frame);
+  if (f.comp) return <>{children}</>;
+  return f.frozen ? createPortal(<div className={'pf-' + kind}>{children}</div>, f.frozen) : null;
+}
+
+/** A page's short description, buttons and number tiles. On computers they stay in view: the first two in the header, the tiles right under it. */
 export function PageHeader({ subtitle, stats, children }: { subtitle?: ReactNode; stats?: ReactNode; children?: ReactNode }) {
   const f = useContext(Frame);
   return (
@@ -95,14 +109,13 @@ export function PageHeader({ subtitle, stats, children }: { subtitle?: ReactNode
             {children && <div className="flex min-w-0 flex-wrap items-center gap-2">{children}</div>}
           </div>
         )}
-      {stats && <div className="stat-row">{stats}</div>}
-      <div id="page-header-tools" className="page-tools" />
+      {stats && <StatRow>{stats}</StatRow>}
     </>
   );
 }
 
-/** Search, filters and view buttons of a page. Frozen while the page scrolls on computers. */
-export const PageTools = ({ children }: { children: ReactNode }) => <div className="page-tools">{children}</div>;
+/** Search, filters and view buttons of a page. Frozen while the page scrolls on computers; on phones, see PhoneFreeze. */
+export const PageTools = ({ children }: { children: ReactNode }) => <CompFreeze><div className="page-tools">{children}</div></CompFreeze>;
 
 // ---------- Number tiles ----------
 
@@ -115,6 +128,8 @@ export function Stat({ label, value, tone = 'gold', wide }: { label: string; val
     </div>
   );
 }
+/** The row of number tiles. Frozen on computers. */
+export const StatRow = ({ children }: { children: ReactNode }) => <CompFreeze><div className="stat-row tiles">{children}</div></CompFreeze>;
 export const StatSkeletons = ({ n }: { n: number }) => <>{Array.from({ length: n }).map((_, i) => <Skeleton key={i} className="h-[4.5rem] rounded-2xl" />)}</>;
 
 /** Whole shillings, for tiles: KES 1,234,568. */
@@ -137,6 +152,7 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
   const [more, setMore] = useState(false);
   const [sub, setSub] = useState<Slot>(null);
   const [slot, setSlot] = useState<Slot>(null);
+  const [frozen, setFrozen] = useState<Slot>(null);
   const row = useRef<HTMLElement>(null);
 
   const isOn = (p: Pick<ShellPage, 'tabs'>) => p.tabs.some((t) => isTab(path, t.to));
@@ -175,7 +191,7 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
   const tile = 'relative flex flex-col items-center gap-2 rounded-2xl border bg-card p-3 text-center text-xs font-semibold';
 
   return (
-    <Frame.Provider value={{ comp, sub, actions: slot }}>
+    <Frame.Provider value={{ comp, sub, actions: slot, frozen }}>
       <div className="comp-row flex h-dvh flex-col overflow-hidden lg:flex-row">
         {/* Phones and tablets: logo, page name and light / dark on top */}
         <header className="side-dark phone-only flex shrink-0 items-center gap-2 px-3 py-2">
@@ -253,6 +269,7 @@ export default function AppShell({ app, pages, path, Link, wide, badge, brand, p
               <div ref={setSlot} className="ml-auto flex flex-wrap items-center justify-end gap-2" />
             </div>
           ) : tabs && <div className="page-bar shrink-0 border-b">{tabs}</div>}
+          <div ref={setFrozen} className={cn('frozen', comp ? 'frozen-comp' : 'frozen-phone')} />
           <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
             <div key={path} className="animate-rise flex min-h-full flex-col p-3 lg:p-6">{children}</div>
           </main>

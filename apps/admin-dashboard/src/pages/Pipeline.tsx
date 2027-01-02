@@ -76,7 +76,7 @@ export default function Pipeline() {
             onExport={(f) => (f === 'xlsx' ? exportOrders(shown) : exportRows(orderRows(shown), 'Orders', 'orders', f))} />
           <Button onClick={() => setAdding(true)}><Plus className="h-4 w-4 mr-2" />Add order</Button>
       </PageHeader>
-      <HeaderTools><DateRange value={range} onChange={setRange} /><span className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">{view === 'grid' ? 'Board' : 'List'}<ViewToggle view={view} onChange={setView} /></span></HeaderTools>
+      <HeaderTools><DateRange value={range} onChange={setRange} /><span className="ml-auto flex items-center gap-2 text-xs text-muted-foreground"><span className="hidden lg:inline">{view === 'grid' ? 'Board' : 'List'}</span><ViewToggle view={view} onChange={setView} /></span></HeaderTools>
       {view === 'list' ? (
         <SimpleTable noViewToggle viewKey="pipeline-list" rows={shown} loading={!data} searchKeys={['customerName', 'status', 'paymentStatus']} onOpen={(o) => setOpenId(o.id)}
           cols={[
